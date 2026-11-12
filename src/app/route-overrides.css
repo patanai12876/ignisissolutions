@@ -1,0 +1,811 @@
+    /* Company Profile: explicit section classes keep its palette predictable. */
+    main.company-profile-page:not(.home-theme) {
+      --company-ink: #071039;
+      --company-muted: #52617f;
+      --company-blue: #2e5de6;
+      color: var(--company-ink) !important;
+      background: #fff !important;
+      padding-top: 0 !important;
+    }
+    main.company-profile-page:not(.home-theme) > section:not(.company-cta-section):not(.company-process-section) {
+      color: var(--company-ink) !important;
+      background-color: #fff !important;
+      border-color: #e5eaf3 !important;
+    }
+    main.company-profile-page:not(.home-theme) > .company-mission-section,
+    main.company-profile-page:not(.home-theme) > .company-services-section,
+    main.company-profile-page:not(.home-theme) > .company-clients-section,
+    main.company-profile-page:not(.home-theme) > .company-growth-section {
+      background-color: #f7f9ff !important;
+    }
+    main.company-profile-page:not(.home-theme) > section:not(.company-cta-section):not(.company-process-section) :is(h1, h2, h3, h4) {
+      color: var(--company-ink) !important;
+    }
+    main.company-profile-page:not(.home-theme) > section:not(.company-cta-section):not(.company-process-section) p {
+      color: var(--company-muted) !important;
+    }
+    main.company-profile-page:not(.home-theme) .company-eyebrow,
+    main.company-profile-page:not(.home-theme) > section:not(.company-cta-section):not(.company-process-section) [class*="text-[#AFC5F8]"] {
+      color: #1a3bb0 !important;
+    }
+    main.company-profile-page:not(.home-theme) > section:not(.company-cta-section):not(.company-process-section) p[class*="uppercase"][class*="tracking-[0.18em]"] {
+      color: #1a3bb0 !important;
+      font-size: 11px !important;
+      font-weight: 800 !important;
+      letter-spacing: .16em !important;
+    }
+    main.company-profile-page:not(.home-theme) > section:not(.company-cta-section):not(.company-process-section) :is(h1, h2, h3) span[class*="bg-gradient"] {
+      background: none !important;
+      color: #2e5de6 !important;
+      -webkit-text-fill-color: #2e5de6 !important;
+    }
+    main.company-profile-page:not(.home-theme) > .company-hero {
+      background: radial-gradient(ellipse at 78% 44%, rgb(46 93 230 / 9%), transparent 36rem), #fff !important;
+    }
+    main.company-profile-page:not(.home-theme) > .company-hero .text-slate-300,
+    main.company-profile-page:not(.home-theme) > .company-hero .text-slate-400 { color: #52617f !important; }
+    main.company-profile-page:not(.home-theme) > .company-hero .company-secondary-cta {
+      color: #071039 !important;
+      border-color: #d5dbea !important;
+      background: #fff !important;
+    }
+    main.company-profile-page:not(.home-theme) > .company-hero .company-secondary-cta:hover { border-color: #afc5f8 !important; background: #f7f9ff !important; }
+    main.company-profile-page:not(.home-theme) :is(.company-mission-section, .company-approach-section, .company-services-section, .company-industries-section, .company-clients-section, .company-work-section, .company-why-section, .company-growth-section) article,
+    main.company-profile-page:not(.home-theme) .company-services-section .group,
+    main.company-profile-page:not(.home-theme) .company-work-section [class*="rounded-3xl"] {
+      color: #071039 !important;
+      border-color: #e0e6f2 !important;
+      background: #fff !important;
+      box-shadow: 0 12px 30px rgb(7 16 57 / 6%) !important;
+    }
+    main.company-profile-page:not(.home-theme) :is(.company-mission-section, .company-approach-section, .company-services-section, .company-industries-section, .company-clients-section, .company-work-section, .company-why-section, .company-growth-section) article h3,
+    main.company-profile-page:not(.home-theme) .company-services-section .group h3,
+    main.company-profile-page:not(.home-theme) .company-work-section [class*="rounded-3xl"] h3 { color: #071039 !important; }
+    main.company-profile-page:not(.home-theme) :is(.company-mission-section, .company-approach-section, .company-services-section, .company-industries-section, .company-clients-section, .company-work-section, .company-why-section, .company-growth-section) article p,
+    main.company-profile-page:not(.home-theme) .company-services-section .group p,
+    main.company-profile-page:not(.home-theme) .company-work-section [class*="rounded-3xl"] p { color: #52617f !important; }
+    main.company-profile-page:not(.home-theme) .company-service-link { color: #071039 !important; }
+    main.company-profile-page:not(.home-theme) .company-service-link > span:nth-child(2) > span:first-child { color: #071039 !important; }
+    main.company-profile-page:not(.home-theme) .company-service-link > span:nth-child(2) > span:last-child { color: #52617f !important; }
+    main.company-profile-page:not(.home-theme) .company-service-link:hover > span:nth-child(2) > span:first-child,
+    main.company-profile-page:not(.home-theme) .company-service-link:hover > svg { color: #1a3bb0 !important; }
+    main.company-profile-page:not(.home-theme) .company-service-link:hover > span:first-child { color: #fff !important; background: #2e5de6 !important; }
+    main.company-profile-page:not(.home-theme) .company-industries-section .rounded-2xl {
+      color: #33446c !important;
+      border-color: #e0e6f2 !important;
+      background: #fff !important;
+    }
+    main.company-profile-page:not(.home-theme) .company-industries-section > div > .relative.overflow-hidden {
+      border-color: #e0e6f2 !important;
+      background: #fff !important;
+      box-shadow: 0 12px 30px rgb(7 16 57 / 5%);
+    }
+    main.company-profile-page:not(.home-theme) .company-work-section button {
+      color: #071039 !important;
+      border-color: #e0e6f2 !important;
+      background: #fff !important;
+    }
+    main.company-profile-page:not(.home-theme) .company-work-section button:hover,
+    main.company-profile-page:not(.home-theme) .company-work-section button[class*="bg-[#2E5DE6]"] {
+      border-color: #afc5f8 !important;
+      background: #f1f5ff !important;
+    }
+    main.company-profile-page:not(.home-theme) .company-clients-section > div > div:last-child,
+    main.company-profile-page:not(.home-theme) .company-clients-section > div > div:last-child > div {
+      border-color: #e0e6f2 !important;
+      background: #fff !important;
+    }
+    main.company-profile-page:not(.home-theme) .company-process-section {
+      color: #071039 !important;
+      background: #fff !important;
+      border-color: #e5eaf3 !important;
+    }
+    main.company-profile-page:not(.home-theme) .company-process-section h2,
+    main.company-profile-page:not(.home-theme) .company-process-section h3 { color: #071039 !important; }
+    main.company-profile-page:not(.home-theme) .company-process-section p { color: #52617f !important; }
+    main.company-profile-page:not(.home-theme) .company-process-section .group > div:first-child {
+      border-color: #e0e6f2 !important;
+      background: #fff !important;
+      box-shadow: 0 12px 30px rgb(7 16 57 / 6%) !important;
+    }
+    main.company-profile-page:not(.home-theme) .company-process-section .group > div:first-child:hover {
+      border-color: #afc5f8 !important;
+      box-shadow: 0 18px 38px rgb(7 16 57 / 10%) !important;
+    }
+    main.company-profile-page:not(.home-theme) .company-process-section .group > span {
+      color: #1a3bb0 !important;
+      border-color: #2e5de6 !important;
+      background: #fff !important;
+      box-shadow: 0 8px 22px rgb(46 93 230 / 12%) !important;
+    }
+    main.company-profile-page:not(.home-theme) .company-process-section .group > span > span { border-color: rgb(46 93 230 / 35%) !important; }
+    main.company-profile-page:not(.home-theme) .company-process-section .pointer-events-none.absolute.bottom-0.left-5 { background: #dfe6f3 !important; }
+    main.company-profile-page:not(.home-theme) .company-cta-section { background: #f7f9ff !important; }
+    main.company-profile-page:not(.home-theme) .company-cta-section > div[class*="bg-[#1A3BB0]"] :is(h1, h2, h3, p, span, a) { color: #fff !important; }
+    main.company-profile-page:not(.home-theme) .company-cta-section > div[class*="bg-[#1A3BB0]"] p { color: #e6edfd !important; }
+    main.company-profile-page:not(.home-theme) .company-cta-section > div[class*="bg-[#1A3BB0]"] [class*="text-[#AFC5F8]"] { color: #afc5f8 !important; }
+    main.company-profile-page:not(.home-theme) .company-cta-section a { color: #fff !important; background: #2e5de6 !important; }
+    main.company-profile-page:not(.home-theme) :is(a, button):focus-visible { outline: 3px solid #6e92f2; outline-offset: 3px; }
+
+    /* Growth impact: keep the pale section and its cards on the same readable system. */
+    main.company-profile-page:not(.home-theme) .company-growth-section {
+      background: radial-gradient(ellipse at 92% 4%, rgb(46 93 230 / 7%), transparent 34rem), #f7f9ff !important;
+    }
+    main.company-profile-page:not(.home-theme) .company-growth-section .company-growth-card {
+      border-color: #e0e6f2 !important;
+      background: #fff !important;
+      box-shadow: 0 12px 30px rgb(7 16 57 / 6%) !important;
+    }
+    main.company-profile-page:not(.home-theme) .company-growth-section .company-growth-card:hover {
+      border-color: #afc5f8 !important;
+      box-shadow: 0 18px 38px rgb(7 16 57 / 10%) !important;
+    }
+    main.company-profile-page:not(.home-theme) .company-growth-section .company-growth-card h3 { color: #071039 !important; }
+    main.company-profile-page:not(.home-theme) .company-growth-section .company-growth-card p { color: #52617f !important; }
+    main.company-profile-page:not(.home-theme) .company-growth-section .company-growth-card > span { color: #1a3bb0 !important; }
+
+    /* The shared reviews carousel is styled under home-theme; give this route its own equivalent. */
+    main.company-profile-page:not(.home-theme) .company-reviews {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(72px, 8vw, 112px) clamp(20px, 4vw, 38px);
+      background: radial-gradient(ellipse at 50% 0%, rgb(230 237 253 / 58%), transparent 34rem), #fff !important;
+    }
+    main.company-profile-page:not(.home-theme) .company-reviews .section-inner { max-width: 1244px; margin-inline: auto; }
+    main.company-profile-page:not(.home-theme) .company-reviews .review-top {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    main.company-profile-page:not(.home-theme) .company-reviews .section-heading { margin: 0; }
+    main.company-profile-page:not(.home-theme) .company-reviews .section-heading .eyebrow {
+      color: #1a3bb0;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    main.company-profile-page:not(.home-theme) .company-reviews .section-heading h2 {
+      margin: 14px 0 0;
+      color: #071039 !important;
+      font-size: clamp(34px, 4.4vw, 54px);
+      line-height: 1.08;
+      letter-spacing: -.06em;
+    }
+    main.company-profile-page:not(.home-theme) .company-reviews .rating {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 15px;
+      border: 1px solid #e0e6f2;
+      border-radius: 999px;
+      color: #66708b;
+      background: #fff;
+      box-shadow: 0 8px 24px rgb(7 16 57 / 5%);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    main.company-profile-page:not(.home-theme) .company-reviews .google-mark { display: block; width: 21px; height: 21px; flex: 0 0 auto; }
+    main.company-profile-page:not(.home-theme) .company-reviews .rating-label { color: #071039; font-size: 11px; font-weight: 750; }
+    main.company-profile-page:not(.home-theme) .company-reviews .rating b { color: #f4b740; font-size: 13px; letter-spacing: .06em; }
+    main.company-profile-page:not(.home-theme) .company-reviews .review-carousel { position: relative; max-width: 930px; margin: 42px auto 0; }
+    main.company-profile-page:not(.home-theme) .company-reviews .review-stage { position: relative; min-height: 290px; }
+    main.company-profile-page:not(.home-theme) .company-reviews .review-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 39px clamp(24px, 6vw, 68px) 30px;
+      border: 1px solid rgb(46 93 230 / 16%);
+      border-radius: 22px;
+      background: linear-gradient(135deg, #fff 35%, #fbfcff);
+      box-shadow: 0 18px 48px rgb(7 16 57 / 8%), 0 0 26px rgb(110 146 242 / 7%);
+      opacity: 0;
+      transform: translateY(13px);
+      transition: opacity .45s ease, transform .45s cubic-bezier(.2,.7,.2,1);
+      pointer-events: none;
+    }
+    main.company-profile-page:not(.home-theme) .company-reviews .review-card.is-active { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    main.company-profile-page:not(.home-theme) .company-reviews .review-card::before {
+      position: absolute; top: 12px; left: 25px; content: '“'; color: rgb(46 93 230 / 12%);
+      font-family: Georgia, serif; font-size: 88px; line-height: 1; pointer-events: none;
+    }
+    main.company-profile-page:not(.home-theme) .company-reviews .stars { position: relative; color: #e9aa26; font-size: 13px; letter-spacing: .16em; text-align: center; }
+    main.company-profile-page:not(.home-theme) .company-reviews .review-card blockquote {
+      position: relative; max-width: 790px; margin: 19px auto 26px; color: #283452 !important;
+      font-size: clamp(16px, 2vw, 20px); line-height: 1.65; text-align: center; letter-spacing: -.015em;
+    }
+    main.company-profile-page:not(.home-theme) .company-reviews .review-person {
+      display: flex; align-items: center; gap: 11px; width: fit-content; margin: auto auto 0;
+      padding-top: 16px; border-top: 1px solid #e6eaf2;
+    }
+    main.company-profile-page:not(.home-theme) .company-reviews .review-avatar {
+      display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgb(46 93 230 / 12%);
+      border-radius: 50%; color: #1a3bb0; background: #f2f5ff; font-size: 12px; font-weight: 850;
+    }
+    main.company-profile-page:not(.home-theme) .company-reviews .review-person strong { display: block; color: #071039; font-size: 13px; }
+    main.company-profile-page:not(.home-theme) .company-reviews .review-person small { display: block; margin-top: 3px; color: #7b849a; font-size: 12px; }
+    main.company-profile-page:not(.home-theme) .company-reviews .review-controls { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 21px; }
+    main.company-profile-page:not(.home-theme) .company-reviews .review-control {
+      display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid #e0e5ef;
+      border-radius: 50%; color: #0f2270; background: #fff; cursor: pointer; transition: border-color .2s, color .2s, background .2s;
+    }
+    main.company-profile-page:not(.home-theme) .company-reviews .review-control:hover,
+    main.company-profile-page:not(.home-theme) .company-reviews .review-control:focus-visible { border-color: #2e5de6; color: #fff; background: #2e5de6; }
+    main.company-profile-page:not(.home-theme) .company-reviews .review-dots { display: flex; align-items: center; gap: 6px; margin: 0 5px; }
+    main.company-profile-page:not(.home-theme) .company-reviews .review-dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 99px; background: #cbd3e2; cursor: pointer; transition: width .25s, background .25s; }
+    main.company-profile-page:not(.home-theme) .company-reviews .review-dot[aria-current='true'] { width: 22px; background: #2e5de6; }
+    main.company-profile-page:not(.home-theme) .company-reviews .review-pause { width: auto; padding: 0 12px; border-radius: 99px; color: #66708b; font-size: 10px; }
+    @media (max-width: 700px) {
+      main.company-profile-page:not(.home-theme) .company-reviews .review-top { align-items: flex-start; flex-direction: column; gap: 18px; }
+      main.company-profile-page:not(.home-theme) .company-reviews .review-carousel { margin-top: 28px; }
+      main.company-profile-page:not(.home-theme) .company-reviews .review-stage { min-height: 390px; }
+      main.company-profile-page:not(.home-theme) .company-reviews .review-card { padding: 35px 20px 23px; border-radius: 17px; }
+      main.company-profile-page:not(.home-theme) .company-reviews .review-card blockquote { margin: 15px auto 21px; font-size: 15px; }
+      main.company-profile-page:not(.home-theme) .company-reviews .review-controls { gap: 6px; }
+    }
+
+    /* Footer follows the same deep navy, blue and white palette on this route. */
+    body:has(main.company-profile-page) .footer {
+      color: #d5def0;
+      border-top: 1px solid rgba(175,197,248,.15);
+    }
+    body:has(main.company-profile-page) .footer-inner {
+      max-width: 1280px;
+      padding-top: 58px;
+      padding-bottom: 48px;
+      gap: clamp(24px, 3.5vw, 48px);
+    }
+    body:has(main.company-profile-page) .footer-copy { color: #c2ccef; line-height: 1.8; }
+    body:has(main.company-profile-page) .footer-column { color: #d5def0; }
+    body:has(main.company-profile-page) .footer-column strong { color: #afc5f8; }
+    body:has(main.company-profile-page) .footer-column .contact-label { color: #afc5f8; }
+    body:has(main.company-profile-page) .footer-column a:hover { color: #fff; }
+    body:has(main.company-profile-page) .footer .footer-project {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 5px;
+      padding: 0 16px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 13px;
+      background: #2e5de6;
+      color: #fff !important;
+    }
+    body:has(main.company-profile-page) .footer-bottom { color: #b7c5df; }
+    body:has(main.company-profile-page) .footer a:focus-visible { outline: 3px solid #6e92f2; outline-offset: 3px; }
+    @media (max-width: 620px) {
+      body:has(main.company-profile-page) .footer-inner { padding-top: 40px; padding-bottom: 28px; }
+    }
+
+    /* Services page: use the same clear white, navy and royal-blue system as the homepage. */
+    main.services-page {
+      --services-ink: #0f2270;
+      --services-blue: #2e5de6;
+      --services-royal: #1a3bb0;
+      --services-copy: #3b4a75;
+      --services-line: #dce3f2;
+      color: var(--services-ink) !important;
+      background: #fff !important;
+      font-family: var(--font-poppins), sans-serif;
+    }
+    main.services-page :is(h1, h2, h3, h4) {
+      color: var(--services-ink);
+      font-family: var(--font-montserrat), sans-serif;
+      font-weight: 700;
+    }
+    main.services-page > section.services-hero {
+      color: var(--services-ink) !important;
+      background: radial-gradient(ellipse at 78% 38%, rgb(46 93 230 / 8%), transparent 34rem), #fff !important;
+    }
+    main.services-page:not(.home-theme) > section.services-hero .services-hero-content {
+      padding-top: clamp(54px, 6.5vw, 82px) !important;
+      padding-bottom: clamp(38px, 5vw, 60px) !important;
+    }
+    main.services-page .services-title {
+      color: var(--services-ink) !important;
+      font-size: clamp(42px, 5.2vw, 68px) !important;
+      font-weight: 700 !important;
+      letter-spacing: -.05em !important;
+      line-height: 1.06 !important;
+    }
+    main.services-page .services-title-highlight {
+      background: none !important;
+      color: var(--services-blue) !important;
+      -webkit-text-fill-color: var(--services-blue);
+    }
+    main.services-page:not(.home-theme) > section.service-catalog-section {
+      padding-top: clamp(28px, 3vw, 42px) !important;
+      padding-bottom: clamp(56px, 7vw, 84px) !important;
+      background: #fff !important;
+    }
+    main.services-page .services-cta-actions :is(.services-cta-primary, .services-cta-secondary) {
+      min-height: 52px;
+      border-radius: 16px;
+      font-family: var(--font-poppins), sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 760px) {
+      main.services-page .services-title { font-size: clamp(38px, 9vw, 54px) !important; }
+    }
+    @media (max-width: 620px) {
+      main.services-page:not(.home-theme) > section.services-hero .services-hero-content { padding-top: 50px !important; }
+    }
+
+    /* A more editorial services overview: connected hero narrative and an asymmetric capability index. */
+    main.services-page .services-hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      gap: 0;
+    }
+    main.services-page .services-hero-copy-block { max-width: 920px; }
+    main.services-page .services-catalog-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 36px;
+      margin: 0 0 34px;
+    }
+    main.services-page .services-catalog-heading h2 {
+      max-width: 620px;
+      margin-top: 12px;
+      color: #0f2270 !important;
+      font-size: clamp(34px, 4.2vw, 52px);
+      letter-spacing: -.05em;
+      line-height: 1.08;
+    }
+    main.services-page .services-catalog-heading > p {
+      max-width: 380px;
+      color: #52617f;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    main.services-page .services-cta-actions :is(.services-cta-primary, .services-cta-secondary) { border-radius: 16px; }
+
+    @media (max-width: 900px) {
+    }
+    @media (max-width: 700px) {
+      main.services-page .services-hero-layout { grid-template-columns: 1fr; gap: 0; }
+      main.services-page .services-catalog-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+    }
+    @media (max-width: 480px) {
+    }
+
+    /* Each capability is its own tactile rectangle, with a contrasting lead card and a clear action. */
+    main.services-page .services-hero-layout { grid-template-columns: minmax(0, 1fr); }
+    main.services-page .services-hero-copy-block { max-width: 920px; }
+
+    @media (max-width: 980px) {
+    }
+    @media (max-width: 700px) {
+    }
+
+    /* About page: carry the homepage's white canvas, navy type and royal-blue actions through every section. */
+    main.about-page {
+      --about-ink: #0f2270;
+      --about-blue: #2e5de6;
+      --about-royal: #1a3bb0;
+      --about-muted: #3b4a75;
+      --about-line: #dce3f2;
+      color: var(--about-ink) !important;
+      background: #fff !important;
+      font-family: var(--font-poppins), sans-serif;
+    }
+    main.about-page :is(h1, h2, h3, h4) {
+      font-family: var(--font-montserrat), sans-serif;
+      font-weight: 700;
+    }
+    main.about-page > section {
+      border-color: transparent !important;
+    }
+    main.about-page > section:is(.about-hero, .about-who-section, .about-mission-section, .about-driven-section, .about-work-section, .about-cta-section) {
+      background-color: #fff !important;
+      color: var(--about-ink) !important;
+    }
+    main.about-page .about-content { width: min(100% - 48px, 1244px); }
+    main.about-page .about-hero-content { padding-block: clamp(64px, 7vw, 86px) !important; }
+    main.about-page .about-who-layout { padding-block: 58px !important; }
+    main.about-page .about-mission-grid { padding-block: 0 56px !important; }
+    main.about-page .about-driven-layout,
+    main.about-page .about-work-inner { padding-block: 56px !important; }
+    main.about-page > section.about-cta-section { padding: 8px 38px 68px !important; }
+
+    /* The homepage uses a clean white hero, a quiet blue glow, and flat blue headline accents. */
+    main.about-page > section.about-hero {
+      background:
+        radial-gradient(ellipse at 77% 42%, rgb(46 93 230 / 8%), transparent 34rem),
+        #fff !important;
+    }
+    main.about-page .about-hero-grid { opacity: .55; }
+    main.about-page .about-hero-eyebrow,
+    main.about-page .about-eyebrow {
+      color: var(--about-blue) !important;
+      font-family: var(--font-poppins), sans-serif;
+      font-size: 13px !important;
+      font-weight: 800 !important;
+      letter-spacing: .15em !important;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+    main.about-page .about-hero-title {
+      color: var(--about-ink) !important;
+      font-family: var(--font-montserrat), sans-serif;
+      font-size: clamp(42px, 5.3vw, 70px) !important;
+      font-weight: 700 !important;
+      letter-spacing: -.05em !important;
+      line-height: 1.06 !important;
+    }
+    main.about-page .about-hero-highlight {
+      background: none !important;
+      color: var(--about-blue) !important;
+      -webkit-text-fill-color: var(--about-blue);
+    }
+    main.about-page .about-hero-copy,
+    main.about-page .about-who-copy p,
+    main.about-page .about-approach-copy,
+    main.about-page .about-project-info > span {
+      color: var(--about-muted) !important;
+      font-family: var(--font-poppins), sans-serif;
+    }
+
+    /* Keep purpose cards as the page's intentional navy moment; remove the competing gradient. */
+    main.about-page .about-purpose-card {
+      border-color: rgb(46 93 230 / 22%);
+      border-radius: 20px;
+      background: #0f2270;
+      box-shadow: 0 18px 42px rgb(15 34 112 / 12%);
+    }
+    main.about-page .about-purpose-card-alt { background: #1a3bb0; }
+    main.about-page .about-purpose-label { color: #b7c5e3 !important; }
+
+    /* Approach cards pick up the homepage blue on hover while keeping comfortable body copy. */
+    main.about-page .about-approach-step {
+      border-color: #cbd5ee;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 10px 28px rgb(15 34 112 / 4%);
+    }
+    main.about-page .about-approach-step:hover {
+      border-color: var(--about-blue);
+      background: var(--about-blue);
+      box-shadow: 0 14px 30px rgb(46 93 230 / 18%);
+    }
+    main.about-page .about-approach-number {
+      border-color: #dce3f2;
+      color: var(--about-blue) !important;
+      background: #fff;
+    }
+    main.about-page .about-approach-step h3 { color: var(--about-ink) !important; }
+    main.about-page .about-approach-step:hover h3 { color: #fff !important; }
+    main.about-page .about-approach-step:hover .about-approach-copy { color: #eaf0ff !important; }
+
+    main.about-page .about-project-card {
+      border-color: var(--about-line);
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgb(15 34 112 / 6%);
+    }
+    main.about-page .about-project-card:hover {
+      border-color: #afc5f8;
+      box-shadow: 0 20px 42px rgb(15 34 112 / 11%);
+    }
+    main.about-page .about-project-info > p,
+    main.about-page .about-project-link,
+    main.about-page .about-work-all { color: var(--about-blue) !important; }
+
+    /* Shared rounded-rectangle button shape and weight, matching the homepage hero CTAs. */
+    main.about-page :is(.about-hero-primary, .about-hero-secondary, .about-cta-button, .about-cta-outline) {
+      min-height: 52px;
+      border-radius: 16px !important;
+      padding-inline: 24px !important;
+      font-family: var(--font-poppins), sans-serif;
+      font-size: 14px;
+      font-weight: 600 !important;
+      letter-spacing: 0;
+      transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease;
+    }
+    main.about-page .about-hero-primary { border-radius: 16px !important; }
+    main.about-page :is(.about-hero-primary, .about-cta-button) {
+      border: 1px solid var(--about-blue) !important;
+      color: #fff !important;
+      background: var(--about-blue) !important;
+      box-shadow: 0 9px 22px rgb(46 93 230 / 23%);
+    }
+    main.about-page :is(.about-hero-primary, .about-cta-button):hover {
+      border-color: var(--about-royal) !important;
+      color: #fff !important;
+      background: var(--about-royal) !important;
+      box-shadow: 0 13px 28px rgb(46 93 230 / 28%);
+    }
+    main.about-page .about-hero-secondary {
+      border: 1.5px solid #b7c5e3 !important;
+      color: var(--about-ink) !important;
+      background: #fff !important;
+    }
+    main.about-page .about-hero-secondary:hover {
+      border-color: var(--about-blue) !important;
+      background: #f7f9ff !important;
+    }
+    main.about-page .about-cta-inner {
+      border-radius: 24px;
+      background: var(--about-royal);
+    }
+    main.about-page .about-cta-inner .about-eyebrow { color: #fff !important; }
+    main.about-page .about-cta-inner h2 { font-weight: 600 !important; }
+    main.about-page .about-cta-button {
+      border-color: #fff !important;
+      color: var(--about-ink) !important;
+      background: #fff !important;
+      font-weight: 500 !important;
+      box-shadow: 0 9px 22px rgb(7 16 57 / 18%);
+    }
+    main.about-page .about-cta-button:hover {
+      border-color: #e6edfd !important;
+      color: var(--about-ink) !important;
+      background: #e6edfd !important;
+    }
+    main.about-page .about-cta-outline {
+      border: 1.5px solid rgb(255 255 255 / 72%) !important;
+      color: #fff !important;
+      background: transparent !important;
+    }
+    main.about-page .about-cta-outline:hover {
+      border-color: #fff !important;
+      color: var(--about-ink) !important;
+      background: #fff !important;
+    }
+    main.about-page :is(.about-hero-primary, .about-hero-secondary, .about-cta-button, .about-cta-outline):focus-visible {
+      outline: 3px solid #66d4eb;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 760px) {
+      main.about-page .about-content { width: calc(100% - 40px); }
+      main.about-page .about-hero-content { padding-block: 54px !important; }
+      main.about-page .about-hero-title { font-size: clamp(38px, 9vw, 54px) !important; }
+      main.about-page .about-who-layout,
+      main.about-page .about-driven-layout,
+      main.about-page .about-work-inner { padding-block: 48px !important; }
+      main.about-page .about-mission-grid { padding-bottom: 48px !important; }
+      main.about-page > section.about-cta-section { padding: 8px 20px 52px !important; }
+      main.about-page .about-who-layout { gap: 26px; }
+      main.about-page .about-project-grid { grid-template-columns: 1fr; }
+      main.about-page .about-project-image,
+      main.about-page .about-project-card.is-featured .about-project-image { height: auto; aspect-ratio: 1.65; }
+    }
+
+/* Shared page-level design rules follow route-specific styling below. */
+:is(main.home-theme, main.about-page, main.services-page, main.service-detail-page, main.company-profile-page, main.contact-page, main.portfolio-page, main.legal-page) :is(
+  .eyebrow,
+  .home-eyebrow,
+  .about-hero-eyebrow,
+  .about-eyebrow,
+  .services-eyebrow,
+  .service-page-eyebrow,
+  .service-eyebrow,
+  .service-process-eyebrow,
+  .company-eyebrow,
+  .portfolio-hero-eyebrow,
+  .portfolio-featured-eyebrow,
+  .portfolio-gallery-eyebrow,
+  .contact-page .contact-hero p.text-xs,
+  .legal-page > section:first-of-type p:first-of-type,
+  .legal-page p.text-xs.font-extrabold
+) {
+  font-family: var(--font-poppins), sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  line-height: 1.45 !important;
+  text-transform: uppercase;
+}
+
+/* Use one restrained CTA shape and weight across the site. */
+:is(main, .site-header) :is(
+  a.button,
+  a.button-primary,
+  a.button-secondary,
+  a.cta-button,
+  a.cta-outline,
+  a.about-hero-primary,
+  a.about-hero-secondary,
+  a.about-cta-button,
+  a.about-cta-outline,
+  a.services-cta-primary,
+  a.services-cta-secondary,
+  a.portfolio-cta-primary,
+  a.portfolio-cta-secondary,
+  a.company-primary-cta,
+  a.company-secondary-cta,
+  a[href="/contact"][class*="inline-flex"],
+  a[class*="rounded-full bg-white"],
+  a[class*="rounded-full bg-[#2E5DE6]"],
+  button[type="submit"]
+) {
+  border-radius: 14px !important;
+  font-family: var(--font-poppins), sans-serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}
+
+/* Utility-class CTAs used on service detail, profile and legal pages. */
+:is(main.service-detail-page, main.company-profile-page, main.legal-page) a[href="/contact"][class*="inline-flex"],
+:is(main.service-detail-page, main.company-profile-page, main.contact-page) button[type="submit"] {
+  border-radius: 14px !important;
+  font-family: var(--font-poppins), sans-serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}
+
+/* Keep repeated card surfaces within one border and corner-radius system. */
+
+:is(main, .site-header) :is(a, button):focus-visible {
+  outline: 3px solid var(--ignisis-cyan-light);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(main, .site-header) :is(a, button) {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Final shape pass: convert padded pill CTAs across every route to the site's
+   rounded-rectangle button style, while leaving circular icon controls intact. */
+html body main :is(
+  a.button,
+  a.cta-button,
+  a.cta-outline,
+  a.about-hero-primary,
+  a.about-hero-secondary,
+  a.about-cta-button,
+  a.about-cta-outline,
+  a.services-cta-primary,
+  a.services-cta-secondary,
+  a.portfolio-cta-primary,
+  a.portfolio-cta-secondary,
+  a.company-primary-cta,
+  a.company-secondary-cta,
+  a[href="/contact"][class*="inline-flex"],
+  a[href="/portfolio"][class*="inline-flex"],
+  a[class*="rounded-full"][class*="px-"] ,
+  button[type="submit"]
+) {
+  border-radius: 14px !important;
+  font-family: var(--font-poppins), sans-serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}
+
+html body main.about-page > section.about-hero .about-hero-content a.about-hero-primary,
+html body main.about-page > section.about-hero .about-hero-content a.about-hero-secondary {
+  border-radius: 14px !important;
+  font-weight: 500 !important;
+}
+
+html body main.service-detail-page:not(.home-theme) .service-final-cta .service-final-cta-panel a.service-final-primary {
+  border: 1px solid #fff !important;
+  border-radius: 14px !important;
+  color: #0f2270 !important;
+  background: #fff !important;
+  font-weight: 500 !important;
+}
+
+html body main.service-detail-page:not(.home-theme) .service-final-cta .service-final-cta-panel a.service-final-primary:hover {
+  border-color: #eef3ff !important;
+  color: #0f2270 !important;
+  background: #eef3ff !important;
+}
+
+html body main.service-detail-page:not(.home-theme) .service-final-cta .service-final-cta-copy h2 {
+  font-weight: 500 !important;
+}
+
+html body main.service-detail-page:not(.home-theme) .service-final-cta .service-final-cta-copy .service-final-cta-description {
+  max-width: 680px;
+  margin-top: 12px;
+  color: #e6edfd !important;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+html body main.portfolio-page :is(button.portfolio-hero-primary, a.portfolio-hero-secondary) {
+  border-radius: 14px !important;
+  font-family: var(--font-poppins), sans-serif !important;
+  font-weight: 500 !important;
+}
+
+html body main.portfolio-page .portfolio-filter-button {
+  border-radius: 14px !important;
+  font-weight: 500 !important;
+}
+
+html body main.portfolio-page .portfolio-cta-copy h2 {
+  font-weight: 500 !important;
+}
+
+html body main.portfolio-page .portfolio-cta-copy > span {
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+}
+
+html body main.portfolio-page .portfolio-project-card .portfolio-case-study-button {
+  min-height: 44px;
+  border: 1px solid var(--ignisis-blue);
+  border-radius: 14px !important;
+  color: #fff !important;
+  background: var(--ignisis-blue) !important;
+  font-family: var(--font-poppins), sans-serif !important;
+  font-weight: 500 !important;
+}
+
+html body main.portfolio-page .portfolio-project-card .portfolio-case-study-button:hover {
+  border-color: var(--ignisis-royal);
+  background: var(--ignisis-royal) !important;
+}
+
+html body main.portfolio-page .portfolio-modal-live-link {
+  border-radius: 14px !important;
+  color: #fff !important;
+  background: var(--ignisis-blue) !important;
+  font-family: var(--font-poppins), sans-serif !important;
+  font-weight: 500 !important;
+}
+
+/* Services catalog cards use the primary brand blue on hover/focus. */
+html body main.services-page .service-catalog-section a.group:hover,
+html body main.services-page .service-catalog-section a.group:focus-visible {
+  border-color: #2e5de6 !important;
+  color: #fff !important;
+  background: #2e5de6 !important;
+}
+
+html body main.services-page .service-catalog-section a.group:hover > span:first-child,
+html body main.services-page .service-catalog-section a.group:focus-visible > span:first-child {
+  color: #dce6ff !important;
+}
+
+html body main.services-page .service-catalog-section a.group:hover > span:nth-child(2),
+html body main.services-page .service-catalog-section a.group:focus-visible > span:nth-child(2) {
+  border-color: rgb(255 255 255 / 24%) !important;
+  color: #fff !important;
+  background: rgb(255 255 255 / 14%) !important;
+}
+
+html body main.services-page .service-catalog-section a.group:hover > span:nth-child(3) > span:first-child,
+html body main.services-page .service-catalog-section a.group:focus-visible > span:nth-child(3) > span:first-child {
+  color: #a8f0ff !important;
+}
+
+html body main.services-page .service-catalog-section a.group:hover > span:nth-child(3) > strong,
+html body main.services-page .service-catalog-section a.group:focus-visible > span:nth-child(3) > strong {
+  color: #fff !important;
+}
+
+html body main.services-page .service-catalog-section a.group:hover > span:nth-child(3) > span:last-child,
+html body main.services-page .service-catalog-section a.group:focus-visible > span:nth-child(3) > span:last-child {
+  color: #e6edfd !important;
+}
+
+html body main.services-page .service-catalog-section a.group:hover > span:last-child,
+html body main.services-page .service-catalog-section a.group:focus-visible > span:last-child {
+  border-color: rgb(255 255 255 / 20%) !important;
+  color: #fff !important;
+  background: #1a3bb0 !important;
+}
+
+html body main.services-page .services-final-cta h2 {
+  font-weight: 500 !important;
+}
+
+html body main.services-page .services-final-cta a {
+  font-weight: 400 !important;
+}
+

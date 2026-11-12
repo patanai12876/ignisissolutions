@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import PortfolioClient from './PortfolioClient'
+import { socialPreviewImage } from '@/data/socialMetadata'
 
 const siteUrl = 'https://ignisissolutions.com'
 
@@ -30,12 +31,14 @@ export const metadata: Metadata = {
     siteName: 'Ignisis Solutions',
     type: 'website',
     locale: 'en_PK',
+    images: [socialPreviewImage],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Ignisis Solutions Portfolio | Web, Software & Digital Marketing',
     description:
       'Explore our web development, e-commerce, software, branding and digital marketing projects.',
+    images: ['/og-image.png'],
   },
   robots: {
     index: true,

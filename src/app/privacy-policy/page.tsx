@@ -4,6 +4,9 @@ import LegalPage from '@/components/legal/LegalPage'
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'Learn how Ignisis Solutions collects, uses and protects information shared through our website and services.',
+  alternates: {
+    canonical: '/privacy-policy',
+  },
 }
 
 const sections = [

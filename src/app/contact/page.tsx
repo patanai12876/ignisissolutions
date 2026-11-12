@@ -14,18 +14,10 @@ import {
   ChevronDown,
 } from 'lucide-react'
 import { motion } from 'framer-motion'
-import { useState } from 'react'
+import { type FormEvent, useState } from 'react'
+import { serviceRoutes } from '@/data/services'
 
-const serviceOptions = [
-  'Digital Marketing',
-  'Web Development',
-  'Branding',
-  'Social Media Management',
-  'SaaS Development',
-  'Graphic Designing',
-  'Digital Business Growth',
-  'Other',
-]
+const serviceOptions = [...serviceRoutes.map(({ title }) => title), 'Other']
 
 const contactChannels = [
   {
@@ -44,7 +36,7 @@ const contactChannels = [
     icon: MapPin,
     label: 'Based in',
     value: '280 N Block, Model Town, Lahore, 54700',
-    href: 'https://www.google.com/maps/place/Ignisis+Solutions/data=!4m2!3m1!1s0x0:0xced23207e01bfe9d?sa=X&ved=1t:2428&ictx=111',
+    href: 'https://share.google/itFvKMDfFLku5SgrU',
   },
 ]
 
@@ -73,20 +65,28 @@ export default function Contact() {
 
   function validate(): boolean {
     const next: Partial<FormState> = {}
-    if (form.name.trim().length < 2) next.name = 'Enter your full name.'
-    if (!/^\S+@\S+\.\S+$/.test(form.email)) next.email = 'Enter a valid email.'
-    if (form.phone.trim().length < 10) next.phone = 'Enter a valid phone number.'
-    if (form.company.trim().length < 2) next.company = 'Enter your business name.'
+    const name = form.name.trim()
+    const email = form.email.trim()
+    const phone = form.phone.trim()
+    const company = form.company.trim()
+    const message = form.message.trim()
+    const phoneDigits = phone.replace(/\D/g, '')
+
+    if (name.length < 2 || name.length > 100) next.name = 'Enter a name between 2 and 100 characters.'
+    if (email.length > 254 || !/^\S+@\S+\.\S+$/.test(email)) next.email = 'Enter a valid email.'
+    if (!/^[+\d\s().-]{10,24}$/.test(phone) || phoneDigits.length < 10 || phoneDigits.length > 15) next.phone = 'Enter a valid phone number with 10 to 15 digits.'
+    if (company.length > 160) next.company = 'Business name must be 160 characters or fewer.'
     if (!form.service) next.service = 'Select a service.'
-    if (form.message.trim().length < 10) next.message = 'Tell us a bit more about the project.'
+    if (message.length > 5000) next.message = 'Project details must be 5000 characters or fewer.'
     setErrors(next)
     return Object.keys(next).length === 0
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (!validate()) return
 
+    const websiteTrap = (e.currentTarget.elements.namedItem('website') as HTMLInputElement | null)?.value ?? ''
     setStatus('submitting')
     try {
       const res = await fetch('/api/send-email', {
@@ -94,10 +94,12 @@ export default function Contact() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           fullName: form.name,
+          company: form.company,
           email: form.email,
           phone: form.phone,
           services: [form.service],
           message: form.message,
+          website: websiteTrap,
         }),
       })
 
@@ -165,7 +167,7 @@ export default function Contact() {
             className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 sm:p-8"
           >
             {status === 'success' ? (
-              <div className="flex min-h-[380px] flex-col items-center justify-center text-center">
+              <div role="status" aria-live="polite" className="flex min-h-[380px] flex-col items-center justify-center text-center">
                 <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#2E5DE6]/15 text-[#AFC5F8]">
                   <Check size={26} />
                 </div>
@@ -190,17 +192,24 @@ export default function Contact() {
                   name="website"
                   tabIndex={-1}
                   autoComplete="off"
+                  aria-hidden="true"
                   className="hidden"
                 />
 
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label className="text-sm font-medium text-slate-300">
+                    <label htmlFor="contact-full-name" className="text-sm font-medium text-slate-300">
                       Full name <span className="text-red-400">*</span>
                     </label>
                     <input
+                      id="contact-full-name"
                       type="text"
+                      required
+                      autoComplete="name"
+                      maxLength={100}
                       value={form.name}
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? 'contact-full-name-error' : undefined}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       className={`mt-2 w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#071039] outline-none transition placeholder:text-[#707A91] focus:border-[#2E5DE6] focus:ring-2 focus:ring-[#2E5DE6]/15 ${
                         errors.name ? 'border-red-400/60' : 'border-[#D5DBEA]'
@@ -208,17 +217,23 @@ export default function Contact() {
                       placeholder="Your name"
                     />
                     {errors.name && (
-                      <p className="mt-1.5 text-xs text-red-400">{errors.name}</p>
+                      <p id="contact-full-name-error" className="mt-1.5 text-xs text-red-400">{errors.name}</p>
                     )}
                   </div>
 
                   <div>
-                    <label className="text-sm font-medium text-slate-300">
+                    <label htmlFor="contact-email" className="text-sm font-medium text-slate-300">
                       Email <span className="text-red-400">*</span>
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
+                      required
+                      autoComplete="email"
+                      maxLength={254}
                       value={form.email}
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? 'contact-email-error' : undefined}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       className={`mt-2 w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#071039] outline-none transition placeholder:text-[#707A91] focus:border-[#2E5DE6] focus:ring-2 focus:ring-[#2E5DE6]/15 ${
                         errors.email ? 'border-red-400/60' : 'border-[#D5DBEA]'
@@ -226,19 +241,24 @@ export default function Contact() {
                       placeholder="you@company.com"
                     />
                     {errors.email && (
-                      <p className="mt-1.5 text-xs text-red-400">{errors.email}</p>
+                      <p id="contact-email-error" className="mt-1.5 text-xs text-red-400">{errors.email}</p>
                     )}
                   </div>
                 </div>
 
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label className="text-sm font-medium text-slate-300">
-                      Company / business <span className="text-red-400">*</span>
+                    <label htmlFor="contact-company" className="text-sm font-medium text-slate-300">
+                      Company / business <span className="text-slate-400">(optional)</span>
                     </label>
                     <input
+                      id="contact-company"
                       type="text"
+                      autoComplete="organization"
+                      maxLength={160}
                       value={form.company}
+                      aria-invalid={Boolean(errors.company)}
+                      aria-describedby={errors.company ? 'contact-company-error' : undefined}
                       onChange={(e) => setForm({ ...form, company: e.target.value })}
                       className={`mt-2 w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#071039] outline-none transition placeholder:text-[#707A91] focus:border-[#2E5DE6] focus:ring-2 focus:ring-[#2E5DE6]/15 ${
                         errors.company ? 'border-red-400/60' : 'border-[#D5DBEA]'
@@ -246,17 +266,23 @@ export default function Contact() {
                       placeholder="Business name"
                     />
                     {errors.company && (
-                      <p className="mt-1.5 text-xs text-red-400">{errors.company}</p>
+                      <p id="contact-company-error" className="mt-1.5 text-xs text-red-400">{errors.company}</p>
                     )}
                   </div>
 
                   <div>
-                    <label className="text-sm font-medium text-slate-300">
+                    <label htmlFor="contact-phone" className="text-sm font-medium text-slate-300">
                       Phone number <span className="text-red-400">*</span>
                     </label>
                     <input
+                      id="contact-phone"
                       type="tel"
+                      required
+                      autoComplete="tel"
+                      maxLength={24}
                       value={form.phone}
+                      aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
                       className={`mt-2 w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#071039] outline-none transition placeholder:text-[#707A91] focus:border-[#2E5DE6] focus:ring-2 focus:ring-[#2E5DE6]/15 ${
                         errors.phone ? 'border-red-400/60' : 'border-[#D5DBEA]'
@@ -264,18 +290,22 @@ export default function Contact() {
                       placeholder="+92 302 5708769"
                     />
                     {errors.phone && (
-                      <p className="mt-1.5 text-xs text-red-400">{errors.phone}</p>
+                      <p id="contact-phone-error" className="mt-1.5 text-xs text-red-400">{errors.phone}</p>
                     )}
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-sm font-medium text-slate-300">
+                  <label htmlFor="contact-service" className="text-sm font-medium text-slate-300">
                     Service of interest <span className="text-red-400">*</span>
                   </label>
                   <div className="relative mt-2">
                     <select
+                      id="contact-service"
+                      required
                       value={form.service}
+                      aria-invalid={Boolean(errors.service)}
+                      aria-describedby={errors.service ? 'contact-service-error' : undefined}
                       onChange={(e) => setForm({ ...form, service: e.target.value })}
                       className={`w-full appearance-none rounded-xl border bg-white px-4 py-3 pr-12 text-sm text-[#071039] outline-none transition focus:border-[#2E5DE6] focus:ring-2 focus:ring-[#2E5DE6]/15 ${
                         errors.service ? 'border-red-400/60' : 'border-[#D5DBEA]'
@@ -295,17 +325,21 @@ export default function Contact() {
                     />
                   </div>
                   {errors.service && (
-                    <p className="mt-1.5 text-xs text-red-400">{errors.service}</p>
+                    <p id="contact-service-error" className="mt-1.5 text-xs text-red-400">{errors.service}</p>
                   )}
                 </div>
 
                 <div>
-                  <label className="text-sm font-medium text-slate-300">
-                    Project details <span className="text-red-400">*</span>
+                  <label htmlFor="contact-message" className="text-sm font-medium text-slate-300">
+                    Project details <span className="text-slate-400">(optional)</span>
                   </label>
                   <textarea
+                    id="contact-message"
                     rows={5}
+                    maxLength={5000}
                     value={form.message}
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? 'contact-message-error' : undefined}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     className={`mt-2 w-full resize-none rounded-xl border bg-white px-4 py-3 text-sm text-[#071039] outline-none transition placeholder:text-[#707A91] focus:border-[#2E5DE6] focus:ring-2 focus:ring-[#2E5DE6]/15 ${
                       errors.message ? 'border-red-400/60' : 'border-[#D5DBEA]'
@@ -313,12 +347,12 @@ export default function Contact() {
                     placeholder="What are you trying to build, fix or improve?"
                   />
                   {errors.message && (
-                    <p className="mt-1.5 text-xs text-red-400">{errors.message}</p>
+                    <p id="contact-message-error" className="mt-1.5 text-xs text-red-400">{errors.message}</p>
                   )}
                 </div>
 
                 {status === 'error' && (
-                  <p className="text-sm text-red-400">
+                  <p role="alert" className="text-sm text-red-400">
                     Something went wrong sending your message. Please try again
                     or email us directly.
                   </p>

@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import Services from './Services'
+import { serviceRoutes } from '@/data/services'
+import { socialPreviewImage } from '@/data/socialMetadata'
 
 export const metadata: Metadata = {
   title: 'Digital Services in Lahore | Web Development, SEO & Marketing',
   description:
-    'Explore digital marketing, web development, branding, social media management, SaaS development, graphic design and digital business growth services from Ignisis Solutions.',
+    'Explore digital marketing, web development, branding, social media management, SaaS development and digital business growth services from Ignisis Solutions.',
 
   keywords: [
     'ignisis solutions services',
@@ -16,7 +18,6 @@ export const metadata: Metadata = {
     'digital business growth Lahore',
     'branding agency Lahore',
     'social media management Lahore',
-    'graphic design services Lahore',
     'Ignisis Solutions',
   ],
 
@@ -27,17 +28,19 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Digital Services in Lahore | Ignisis Solutions',
     description:
-      'Explore digital marketing, web development, branding, social media management, SaaS development, graphic design and digital business growth services from Ignisis Solutions.',
+      'Explore digital marketing, web development, branding, social media management, SaaS development and digital business growth services from Ignisis Solutions.',
     url: 'https://ignisissolutions.com/services',
     siteName: 'Ignisis Solutions',
     locale: 'en_PK',
     type: 'website',
+    images: [socialPreviewImage],
   },
 
   twitter: {
     card: 'summary_large_image',
     title: 'Digital Services in Lahore | Ignisis Solutions',
-    description: 'Digital marketing, web development, branding, social media, SaaS, graphic design and business growth services.',
+    description: 'Digital marketing, web development, branding, social media, SaaS and business growth services.',
+    images: ['/og-image.png'],
   },
 
   robots: {
@@ -50,20 +53,12 @@ const servicesSchema = {
   '@type': 'ItemList',
   name: 'Digital Services by Ignisis Solutions',
   description:
-    'Digital marketing, web development, branding, social media management, SaaS development, graphic design and digital business growth services.',
-  itemListElement: [
-    'Digital Marketing',
-    'Web Development',
-    'Branding',
-    'Social Media Management',
-    'SaaS Development',
-    'Graphic Designing',
-    'Digital Business Growth',
-  ].map((name, index) => ({
+    'Digital marketing, web development, branding, social media management, SaaS development and digital business growth services.',
+  itemListElement: serviceRoutes.map(({ title }, index) => ({
     '@type': 'Service',
     position: index + 1,
-    name,
-    serviceType: name,
+    name: title,
+    serviceType: title,
     provider: {
       '@type': 'Organization',
       name: 'Ignisis Solutions',

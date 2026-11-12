@@ -23,7 +23,7 @@ type LegalPageProps = {
 export default function LegalPage({ eyebrow, title, highlightedTitle, intro, sections }: LegalPageProps) {
   return (
     <MotionConfig reducedMotion="user">
-      <main className="overflow-x-hidden bg-white pt-20 text-[#071039] lg:pt-24">
+      <main className="legal-page overflow-x-hidden bg-white pt-20 text-[#071039] lg:pt-24">
         <section className="relative isolate overflow-hidden border-b border-[#e5eaf3] bg-[#fbfcff]">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
             <div className="absolute inset-0 bg-[linear-gradient(rgba(7,16,57,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(7,16,57,0.035)_1px,transparent_1px)] bg-[size:52px_52px] [mask-image:linear-gradient(90deg,transparent,#000_14%,#000_86%,transparent)]" />

@@ -13,6 +13,7 @@ import {
   MousePointerClick,
   Globe,
 } from 'lucide-react'
+import { socialPreviewImage } from '@/data/socialMetadata'
 
 export const metadata = {
   title: 'Digital Marketing Agency in Lahore | SEO, Google & Meta Ads – Ignisis Solutions',
@@ -43,12 +44,14 @@ export const metadata = {
     siteName: 'Ignisis Solutions',
     type: 'website',
     locale: 'en_PK',
+    images: [socialPreviewImage],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Digital Marketing Agency in Lahore | Ignisis Solutions',
     description:
       'SEO, Google Ads, Meta Ads and social media marketing focused on real business growth.',
+    images: ['/og-image.png'],
   },
 }
 

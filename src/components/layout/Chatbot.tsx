@@ -14,7 +14,7 @@ const quickReplies = [
 
 const scriptedReplies: Record<string, string> = {
   'What services do you offer?':
-    'We offer digital marketing, web development, branding, social media management, SaaS development, graphic designing and digital business growth services.',
+    'We offer digital marketing, web development, branding, social media management, SaaS development and digital business growth services.',
   'How much does a website cost?':
     'Website pricing depends on pages, features and integrations. Share your requirements and our team will prepare a suitable plan for you.',
   'How do I get started?':
@@ -83,7 +83,7 @@ export default function Chatbot() {
             </button>
           </header>
 
-          <div className="max-h-72 space-y-3 overflow-y-auto p-4">
+          <div role="log" aria-live="polite" aria-relevant="additions" className="max-h-72 space-y-3 overflow-y-auto p-4">
             {messages.map((message) => (
               <div
                 key={message.id}
@@ -154,9 +154,10 @@ export default function Chatbot() {
         onClick={() => setIsOpen((current) => !current)}
         aria-label={isOpen ? 'Close chat assistant' : 'Open chat assistant'}
         aria-expanded={isOpen}
-        className="ml-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#AFC5F8]/30 bg-[#2E5DE6] text-white shadow-[0_8px_30px_rgba(46,93,230,0.4)] transition hover:scale-105 hover:bg-[#1A3BB0]"
+        className="relative ml-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#22D3EE]/45 bg-[#0A1128] text-white shadow-[0_8px_30px_rgba(10,17,40,0.42)] transition hover:scale-105 hover:bg-[#1A3BB0]"
       >
         {isOpen ? <X size={24} /> : <MessageCircle size={25} />}
+        <span aria-hidden="true" className="absolute right-1 top-1 h-2.5 w-2.5 rounded-full border-2 border-[#0A1128] bg-[#22D3EE]" />
       </button>
     </div>
   )

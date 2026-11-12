@@ -2,12 +2,14 @@ import type { Metadata } from 'next'
 import { Montserrat, Poppins } from 'next/font/google'
 import './globals.css'
 import './home-concept.css'
+import './route-overrides.css'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import WhatsAppButton from '@/components/layout/WhatsAppButton'
 import Chatbot from '@/components/layout/Chatbot'
 import MobileActionBar from '@/components/layout/MobileActionBar'
 import ScrollToTop from '@/components/layout/ScrollToTop'
+import { serviceRoutes } from '@/data/services'
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -35,12 +37,12 @@ export const metadata: Metadata = {
   },
 
   title: {
-    default: 'Digital Agency in Lahore | Ignisis Solutions',
+    default: 'Ignisis Solutions: Digital Agency in Lahore ',
     template: '%s | Ignisis Solutions',
   },
 
   description:
-    'Ignisis Solutions is a Lahore-based digital agency offering digital marketing, web development, branding, social media management, SaaS development, graphic design and digital business growth.',
+    'Ignisis Solutions is a Lahore-based digital agency delivering strategic digital marketing, conversion-focused websites, and SEO to help businesses grow.',
 
   keywords: [
     'Ignisis Solutions',
@@ -50,7 +52,6 @@ export const metadata: Metadata = {
     'branding agency Lahore',
     'social media management Lahore',
     'SaaS development Pakistan',
-    'graphic design services Lahore',
     'digital business growth Lahore',
 ],
 
@@ -64,13 +65,22 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: 'Ignisis Solutions',
     title: 'Digital Agency in Lahore | Ignisis Solutions',
-    description: 'Digital marketing, web development, branding, social media, SaaS, graphic design and business growth for Lahore businesses.',
+    description: 'Digital marketing, web development, branding, social media, SaaS and business growth for Lahore businesses.',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Ignisis Solutions — digital strategy, technology and growth',
+      },
+    ],
   },
 
   twitter: {
     card: 'summary_large_image',
     title: 'Ignisis Solutions | Digital Agency in Lahore',
-    description: 'Digital marketing, web development, branding, social media, SaaS, graphic design and business growth in Lahore, Pakistan.',
+    description: 'Digital marketing, web development, branding, social media, SaaS and business growth in Lahore, Pakistan.',
+    images: ['/og-image.png'],
   },
 
   robots: {
@@ -96,7 +106,7 @@ const organizationSchema = {
   logo: `${siteUrl}/images/logo.png`,
   image: `${siteUrl}/images/logo.png`,
   description:
-    'Lahore-based digital agency offering digital marketing, web development, branding, social media management, SaaS development, graphic design and digital business growth.',
+    'Lahore-based digital agency offering digital marketing, web development, branding, social media management, SaaS development and digital business growth.',
   telephone: '+92 302 5708769',
   email: 'ignisissolutions@gmail.com',
   priceRange: '$$',
@@ -124,15 +134,7 @@ const organizationSchema = {
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Ignisis Solutions Services',
-    itemListElement: [
-      'Digital Marketing',
-      'Web Development',
-      'Branding',
-      'Social Media Management',
-      'SaaS Development',
-      'Graphic Designing',
-      'Digital Business Growth',
-    ].map((name) => ({
+    itemListElement: serviceRoutes.map(({ title: name }) => ({
       '@type': 'Offer',
       itemOffered: {
         '@type': 'Service',
@@ -178,7 +180,7 @@ export default function RootLayout({
         <div className="flex min-h-screen flex-col">
           <Navbar />
 
-          <main className="flex-1 pb-16 md:pb-0">{children}</main>
+          <div className="flex-1 pb-16 md:pb-0">{children}</div>
 
           <WhatsAppButton />
          

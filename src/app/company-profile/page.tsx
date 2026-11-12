@@ -17,7 +17,7 @@ import {
   TrendingUp,
   Megaphone,
 } from 'lucide-react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import Testimonials from '@/components/home/Testimonials'
 import { projects as portfolioProjects } from '@/data/portfolio'
@@ -58,7 +58,7 @@ const serviceGroups = [
     title: 'Give your business a clear identity people remember.',
     description:
       'We shape brand identities and visual systems that make every customer touchpoint feel intentional, consistent and credible.',
-    services: ['Brand identity', 'Visual direction', 'Graphic design', 'Brand systems'],
+    services: ['Brand identity', 'Visual direction', 'Visual assets', 'Brand systems'],
     href: '/services/branding',
     image: '/shade/sz1.png',
     color: 'from-[#1A3BB0]/20 to-[#0F2270]/5',
@@ -206,6 +206,7 @@ const workCategories = [
 ]
 
 export default function Home() {
+  const prefersReducedMotion = useReducedMotion()
   const [activeService, setActiveService] = useState('marketing')
   const [heroServiceIndex, setHeroServiceIndex] = useState(0)
   const [activeWorkCategory, setActiveWorkCategory] = useState('web')
@@ -222,12 +223,14 @@ export default function Home() {
   const ActiveWorkIcon = activeWork.icon
   const activeProject = activeWork.projects[activeProjectIndex]
   useEffect(() => {
+    if (prefersReducedMotion) return
+
     const interval = window.setInterval(() => {
       setHeroServiceIndex((current) => (current + 1) % heroServices.length)
     }, 2200)
 
     return () => window.clearInterval(interval)
-  }, [])
+  }, [prefersReducedMotion])
 
   useEffect(() => {
     const updateProcessProgress = () => {
@@ -255,6 +258,7 @@ export default function Home() {
   }, [])
 
   return (
+    <MotionConfig reducedMotion="user">
     <main className="company-profile-page overflow-x-hidden bg-white pt-20 lg:pt-24 text-[#071039]">
       {/* HERO */}
       <section className="company-hero relative overflow-hidden">
@@ -303,11 +307,9 @@ export default function Home() {
             duration: 0.28,
             ease: 'easeOut',
           },
-          backgroundPosition: {
-            duration: 2.9,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          },
+          backgroundPosition: prefersReducedMotion
+            ? { duration: 0 }
+            : { duration: 2.9, repeat: Infinity, ease: 'easeInOut' },
         }}
         style={{
           backgroundImage:
@@ -366,11 +368,7 @@ export default function Home() {
         scale: [1, 1.08, 1],
         opacity: [0.35, 0.5, 0.35],
       }}
-      transition={{
-        duration: 5,
-        repeat: Infinity,
-        ease: "easeInOut",
-      }}
+      transition={prefersReducedMotion ? { duration: 0 } : { duration: 5, repeat: Infinity, ease: "easeInOut" }}
       className="absolute left-1/2 top-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2E5DE6]/20 blur-[100px]"
     />
 
@@ -384,11 +382,7 @@ export default function Home() {
     ========================== */}
     <motion.div
       animate={{ rotate: 360 }}
-      transition={{
-        duration: 26,
-        repeat: Infinity,
-        ease: "linear",
-      }}
+      transition={prefersReducedMotion ? { duration: 0 } : { duration: 26, repeat: Infinity, ease: "linear" }}
       className="absolute h-[410px] w-[410px] rounded-full border border-[#2E5DE6]/15"
     >
       {/* orbit particle */}
@@ -404,11 +398,7 @@ export default function Home() {
     ========================== */}
     <motion.div
       animate={{ rotate: -360 }}
-      transition={{
-        duration: 18,
-        repeat: Infinity,
-        ease: "linear",
-      }}
+      transition={prefersReducedMotion ? { duration: 0 } : { duration: 18, repeat: Infinity, ease: "linear" }}
       className="absolute h-[300px] w-[300px] rounded-full border border-white/[0.08]"
     >
       <div className="absolute -right-1 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-[#AFC5F8] shadow-[0_0_20px_rgba(46,93,230,0.8)]" />
@@ -453,7 +443,7 @@ export default function Home() {
       transition={{
         opacity: { delay: 0.7, duration: 0.5 },
         scale: { delay: 0.7, duration: 0.5 },
-        y: {
+        y: prefersReducedMotion ? { duration: 0 } : {
           delay: 1.2,
           duration: 3.5,
           repeat: Infinity,
@@ -514,7 +504,7 @@ export default function Home() {
       transition={{
         opacity: { delay: 1, duration: 0.5 },
         scale: { delay: 1, duration: 0.5 },
-        y: {
+        y: prefersReducedMotion ? { duration: 0 } : {
           delay: 1.4,
           duration: 3.8,
           repeat: Infinity,
@@ -560,22 +550,14 @@ export default function Home() {
           scale: [1, 1.12, 1],
           opacity: [0.25, 0.45, 0.25],
         }}
-        transition={{
-          duration: 4,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
+        transition={prefersReducedMotion ? { duration: 0 } : { duration: 4, repeat: Infinity, ease: "easeInOut" }}
         className="absolute inset-0 rounded-full bg-[#2E5DE6]/25 blur-[45px]"
       />
 
       {/* rotating ring */}
       <motion.div
         animate={{ rotate: 360 }}
-        transition={{
-          duration: 12,
-          repeat: Infinity,
-          ease: "linear",
-        }}
+        transition={prefersReducedMotion ? { duration: 0 } : { duration: 12, repeat: Infinity, ease: "linear" }}
         className="absolute inset-0 rounded-full border border-[#2E5DE6]/30"
       >
         <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#AFC5F8]" />
@@ -592,11 +574,7 @@ export default function Home() {
             animate={{
               scale: [1, 1.06, 1],
             }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
+            transition={prefersReducedMotion ? { duration: 0 } : { duration: 3, repeat: Infinity, ease: "easeInOut" }}
             className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#2E5DE6]/30 bg-[#2E5DE6]/10"
           >
             <TrendingUp
@@ -695,31 +673,19 @@ export default function Home() {
 
     <motion.span
       animate={{ y: [0, -10, 0], opacity: [0.3, 0.8, 0.3] }}
-      transition={{
-        duration: 3,
-        repeat: Infinity,
-        ease: "easeInOut",
-      }}
+      transition={prefersReducedMotion ? { duration: 0 } : { duration: 3, repeat: Infinity, ease: "easeInOut" }}
       className="absolute left-[28%] top-[12%] h-1.5 w-1.5 rounded-full bg-[#AFC5F8]"
     />
 
     <motion.span
       animate={{ y: [0, 8, 0], opacity: [0.2, 0.7, 0.2] }}
-      transition={{
-        duration: 3.5,
-        repeat: Infinity,
-        ease: "easeInOut",
-      }}
+      transition={prefersReducedMotion ? { duration: 0 } : { duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
       className="absolute right-[25%] bottom-[13%] h-1 w-1 rounded-full bg-white/70"
     />
 
     <motion.span
       animate={{ scale: [1, 1.5, 1], opacity: [0.2, 0.7, 0.2] }}
-      transition={{
-        duration: 2.8,
-        repeat: Infinity,
-        ease: "easeInOut",
-      }}
+      transition={prefersReducedMotion ? { duration: 0 } : { duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
       className="absolute right-[18%] top-[42%] h-1.5 w-1.5 rounded-full bg-[#2E5DE6]"
     />
 
@@ -936,8 +902,8 @@ export default function Home() {
             <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent" />
 
             <motion.div
-              animate={{ x: ['0%', '-50%'] }}
-              transition={{ duration: 30, ease: 'linear', repeat: Infinity }}
+              animate={prefersReducedMotion ? { x: '0%' } : { x: ['0%', '-50%'] }}
+              transition={prefersReducedMotion ? { duration: 0 } : { duration: 30, ease: 'linear', repeat: Infinity }}
               className="flex w-max items-center gap-4 px-4"
             >
               {[...['Built Environment & Mobility','Education & Learning','Travel & Visa Services','Food & Hospitality','Health & Fitness','Technology & Trading','Built Environment & Mobility','Education & Learning','Travel & Visa Services','Food & Hospitality','Health & Fitness','Technology & Trading']].map((industry, index) => (
@@ -1161,12 +1127,10 @@ export default function Home() {
                   type="button"
                   onClick={() => setActiveService(group.id)}
                   aria-pressed={selected}
-                  animate={selected ? { opacity: [1, 0.55, 1] } : { opacity: 1 }}
-                  transition={
-                    selected
-                      ? { duration: 1.8, repeat: Infinity, ease: 'easeInOut' }
-                      : { duration: 0.2 }
-                  }
+                  animate={selected && !prefersReducedMotion ? { opacity: [1, 0.55, 1] } : { opacity: 1 }}
+                  transition={selected && !prefersReducedMotion
+                    ? { duration: 1.8, repeat: Infinity, ease: 'easeInOut' }
+                    : { duration: 0.2 }}
                   className={`flex min-h-[92px] w-full items-center justify-center rounded-xl border px-2 py-3 text-center transition lg:min-h-0 lg:justify-between lg:px-5 lg:py-5 lg:text-left ${
                     selected
                       ? 'border-[#2E5DE6]/60 bg-[#2E5DE6]/10'
@@ -1476,7 +1440,7 @@ export default function Home() {
     
     <motion.div
       animate={{ scale: [1, 1.12, 1] }}
-      transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+      transition={prefersReducedMotion ? { duration: 0 } : { duration: 6, repeat: Infinity, ease: 'easeInOut' }}
       className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2E5DE6]/20 blur-3xl"
     />
 
@@ -1502,5 +1466,6 @@ export default function Home() {
   </div>
 </section>
     </main>
+    </MotionConfig>
   )
 }

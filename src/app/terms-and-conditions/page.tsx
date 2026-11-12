@@ -4,6 +4,9 @@ import LegalPage from '@/components/legal/LegalPage'
 export const metadata: Metadata = {
   title: 'Terms & Conditions',
   description: 'The terms that guide projects, communication and use of the Ignisis Solutions website.',
+  alternates: {
+    canonical: '/terms-and-conditions',
+  },
 }
 
 const sections = [
@@ -21,7 +24,7 @@ const sections = [
     title: 'Services and scope',
     summary: 'Every project is shaped around an agreed scope, timeline and set of deliverables.',
     paragraphs: [
-      'We provide digital marketing, web development, branding, social media management, SaaS development, graphic design and digital business growth services. The exact deliverables, milestones, fees and assumptions will be confirmed before work begins.',
+      'We provide digital marketing, web development, branding, social media management, SaaS development and digital business growth services. The exact deliverables, milestones, fees and assumptions will be confirmed before work begins.',
       'Requests outside the agreed scope may affect the timeline or fee. We will discuss meaningful changes with you before proceeding.',
     ],
     bullets: ['The client provides accurate content, feedback and access when needed', 'Approvals and feedback should be provided within the agreed timeframes', 'Third-party fees, subscriptions and paid media budgets are separate unless stated otherwise'],

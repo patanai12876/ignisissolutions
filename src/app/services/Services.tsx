@@ -3,25 +3,15 @@
 import Link from 'next/link'
 import {
   ArrowRight,
-  Check,
   Code2,
-  Globe2,
-  Layers3,
-  Megaphone,
   Palette,
   Rocket,
-  Sparkles,
-  Target,
-  X,
-  Handshake,
-  LifeBuoy,
-  ShieldCheck,
   Cloud,
   MessageCircle,
   TrendingUp,
 } from 'lucide-react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
+import { serviceRoutes } from '@/data/services'
 
 
 const allServices = [
@@ -33,7 +23,7 @@ const allServices = [
     slug: 'digital-marketing',
     tagline: 'Campaigns connected to real goals.',
     description:
-      'Marketing that\u2019s tied to business outcomes, not vanity metrics getting your business in front of the right audience with a clear plan behind every campaign.',
+      'Reach the right audience with a focused plan across search, social, paid campaigns and ongoing performance optimization.',
     includes: [
       'Audience and competitor research',
       'Search and social campaign strategy',
@@ -52,7 +42,7 @@ const allServices = [
     slug: 'social-media-management',
     tagline: 'Your presence, consistently managed.',
     description:
-      'Strategic social media planning and execution content that engages your audience, builds community and drives business results on the platforms where your customers actually are.',
+      'Plan and manage a consistent social presence with content, community care, campaigns and reporting aligned to your business goals.',
     includes: [
       'Social media strategy and content calendar',
       'Weekly post creation and scheduling',
@@ -71,7 +61,7 @@ const allServices = [
     slug: 'branding',
     tagline: 'Identities people remember and trust.',
     description:
-      'A brand system that makes every customer touchpoint your website, packaging, socials, ads feel like one confident, consistent business.',
+      'Build a recognizable brand system across your positioning, identity, visual guidelines and everyday customer touchpoints.',
     includes: [
       'Brand strategy and positioning',
       'Logo and visual identity system',
@@ -90,7 +80,7 @@ const allServices = [
     slug: 'web-development',
     tagline: 'Fast, scalable websites and web apps.',
     description:
-      'We build responsive, high-performance websites and web applications using modern framework built to load fast, rank well and represent your business properly on every device.',
+      'Create responsive websites and web applications designed to load quickly, rank well and represent your business across every device.',
     includes: [
       'Custom-designed, responsive website (not a template)',
       'Next.js / React build for speed and SEO',
@@ -109,7 +99,7 @@ const allServices = [
     slug: 'saas-development',
     tagline: 'Scalable software solutions in the cloud.',
     description:
-      'Build your SaaS product from the ground up from idea validation to multi-tenant architecture ready for hundreds of users. We handle the backend, frontend, payments and scaling.',
+      'Turn a product idea into a scalable platform with thoughtful product planning, full-stack development, payments and cloud foundations.',
     includes: [
       'Product roadmap and feature prioritization',
       'Full-stack SaaS application development',
@@ -122,68 +112,13 @@ const allServices = [
     color: 'from-[#6E92F2]/20 to-[#6E92F2]/5',
   },
    {
-    id: 'software',
-    icon: Layers3,
-    title: 'Custom Software Development',
-    slug: 'custom-software-development',
-    tagline: 'Tools built around how you work.',
-    description:
-      'When off-the-shelf software doesn\u2019t fit, we build internal tools, dashboards or platforms tailored to your actual workflow not the other way around.',
-    includes: [
-      'Requirements discovery and technical planning',
-      'Custom web application or internal tool',
-      'Database design (PostgreSQL / Prisma)',
-      'API integrations with your existing systems',
-      'Role-based access where needed',
-      'Documentation and handover support',
-    ],
-    idealFor: 'Businesses with a workflow or process that generic software doesn\u2019t solve.',
-    color: 'from-[#1A3BB0]/20 to-[#2E5DE6]/5',
-  },
-   {
-    id: 'graphic-design',
-    icon: Sparkles,
-    title: 'Graphic Designing',
-    slug: 'graphic-designing',
-    tagline: 'On-brand design, every touchpoint.',
-    description:
-      'Ongoing creative support for the visuals your business needs day-to-day kept consistent with your brand system, not designed in isolation.',
-    includes: [
-      'Social media post and ad creatives',
-      'Marketing and promotional material',
-      'Print design (brochures, banners, packaging)',
-      'Presentation and pitch deck design',
-      'Consistent use of brand guidelines',
-    ],
-    idealFor: 'Businesses that need regular, on-brand creative without hiring in-house.',
-    color: 'from-[#1A3BB0]/20 to-[#0F2270]/5',
-  },
-   {
-    id: 'Business-consultancy',
-    icon: Target,
-    title: 'Business Consultancy',
-    slug: 'business-consultancy',
-    tagline: 'Strategy behind the technology.',
-    description:
-      'Guidance on where to invest your digital budget website, marketing, branding or software based on what will actually move your business forward.',
-    includes: [
-      'Current digital presence audit',
-      'Prioritized roadmap of what to build first',
-      'Budget and timeline guidance',
-      'Technology and platform recommendations',
-      'Ongoing advisory as your business grows',
-    ],
-    idealFor: 'Business owners who know they need to invest in digital, but not sure where to start.',
-    color: 'from-[#2E5DE6]/20 to-[#0F2270]/5',
-  },
-   {
     id: 'business-growth',
     icon: TrendingUp,
     title: 'Digital Business Growth',
     slug: 'digital-business-growth',
     tagline: 'Sustainable growth strategy and execution.',
     description:
-      'End-to-end digital growth from acquisition to retention combining website, marketing, and product optimization to grow your customer base and revenue consistently.',
+      'Connect acquisition, conversion and retention into a practical growth plan, guided by clear goals and useful performance insights.',
     includes: [
       'Growth audit and opportunity identification',
       'Customer acquisition strategy',
@@ -195,163 +130,141 @@ const allServices = [
     idealFor: 'Businesses ready to scale and looking for a strategic partner in growth.',
     color: 'from-[#2E5DE6]/20 to-[#0F2270]/5',
   },
-  {
-    id: 'ecommerce',
-    icon: Globe2,
-    title: 'E-commerce Solutions',
-    slug: 'ecommerce-solutions',
-    tagline: 'Stores built to sell and scale.',
-    description:
-      'Conversion-focused online stores that make it easy for customers to browse, choose and check out built to integrate cleanly with your inventory and payment operations.',
-    includes: [
-      'Product catalog and category structure',
-      'Cart, checkout and payment gateway integration',
-      'Order and inventory-ready architecture',
-      'Mobile-first, fast-loading product pages',
-      'Search and filtering for larger catalogs',
-      'Analytics and conversion tracking setup',
-    ],
-    idealFor: 'Businesses launching or upgrading an online store.',
-    color: 'from-[#2E5DE6]/20 to-[#6E92F2]/5',
-  },
  
 ]
 
-const serviceOrder = [
-  'digital-marketing',
-  'web-development',
-  'branding',
-  'social-media-management',
-  'saas-development',
-  'graphic-designing',
-  'digital-business-growth',
-]
+const serviceOrder = serviceRoutes.map(({ slug }) => slug)
 const services = serviceOrder.flatMap((slug) => {
   const service = allServices.find((item) => item.slug === slug)
   return service ? [service] : []
 })
 
+const serviceCategories = [
+  'Marketing & acquisition',
+  'Web & product engineering',
+  'Brand identity & positioning',
+  'Audience & community',
+  'Software & platforms',
+  'Sustainable growth',
+]
+
 export default function Services() {
-  const [activeId, setActiveId] = useState<string | null>(null)
-  const active = services.find((s) => s.id === activeId) || null
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveId(null)
-    }
-    window.addEventListener('keydown', onKey)
-    document.body.style.overflow = activeId ? 'hidden' : ''
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
-    }
-  }, [activeId])
-
   return (
-    <main className="services-page overflow-x-hidden bg-white pt-20 text-[#071039] lg:pt-24">
+    <main className="services-page overflow-x-hidden bg-white text-[#0F2270]">
       {/* PAGE HEADER */}
       <section className="services-hero relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute left-[8%] top-0 h-[24rem] w-[24rem] rounded-full bg-[#2E5DE6]/15 blur-[120px]" />
-          <div className="absolute right-[-6rem] top-6 h-[26rem] w-[26rem] rounded-full bg-[#2E5DE6]/10 blur-[130px]" />
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:48px_48px]" />
+          <div className="absolute right-[8%] top-0 h-[25rem] w-[25rem] rounded-full bg-[#2E5DE6]/[0.08] blur-[130px]" />
+          <div className="absolute inset-0 bg-[linear-gradient(rgba(26,59,176,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(26,59,176,0.035)_1px,transparent_1px)] bg-[size:52px_52px]" />
         </div>
 
         <div className="services-hero-content relative mx-auto max-w-7xl px-6 pb-14 pt-10 lg:pb-16 lg:pt-16">
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="services-eyebrow text-xs font-semibold uppercase tracking-[0.18em] text-[#1A3BB0]"
-          >
-            What We Do
-          </motion.p>
-
-         <motion.h1
-  initial={{ opacity: 0, y: 20 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.7, delay: 0.05 }}
-  className="services-title mt-5 max-w-4xl text-4xl font-bold leading-[1.15] sm:text-5xl lg:text-6xl"
->
-  Digital Services for{' '}
-  <span className="services-title-highlight bg-gradient-to-r from-[#1A3BB0] via-[#2E5DE6] to-[#2E5DE6] bg-clip-text text-transparent">
-    Growing Businesses.
-  </span>
-</motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="services-intro mt-6 max-w-2xl text-lg leading-relaxed text-[#52617F]"
-          >
-            Click any service to see exactly what&apos;s included no vague
-            promises, no scope surprises later.
-          </motion.p>
+          <div className="services-hero-layout">
+            <div className="services-hero-copy-block">
+              <motion.p
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="services-eyebrow text-xs font-semibold uppercase tracking-[0.18em] text-[#1A3BB0]"
+              >
+                What We Do
+              </motion.p>
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.05 }}
+                className="services-title mt-5 max-w-4xl text-4xl font-bold leading-[1.15] sm:text-5xl lg:text-6xl"
+              >
+                Digital Services for{' '}
+                <span className="services-title-highlight text-[#2E5DE6]">Growing Businesses.</span>
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.1 }}
+                className="services-intro mt-6 max-w-2xl text-lg leading-relaxed text-[#52617F]"
+              >
+                Explore a capability to see how it can support your next stage of growth.
+              </motion.p>
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.18 }}
+                className="mt-7"
+              >
+                <Link
+                  href="https://wa.me/923025708769"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-button border border-ignisis-blue bg-ignisis-blue px-[21px] text-sm font-medium text-white shadow-[0_9px_22px_rgba(46,93,230,0.22)] transition hover:-translate-y-0.5 hover:border-ignisis-royal hover:bg-ignisis-royal"
+                >
+                  <MessageCircle size={17} aria-hidden="true" />
+                  Contact us on WhatsApp
+                  <ArrowRight size={17} aria-hidden="true" />
+                </Link>
+              </motion.div>
+          </div>
+          </div>
         </div>
       </section>
 
-      {/* SERVICE CARDS GRID */}
-
-      
       <section className="service-catalog-section mx-auto max-w-7xl px-6 pb-24">
-
-       
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-         {services.map(
-  ({ id, slug, icon: Icon, title, description }, index) => (
-    <motion.div
-      key={id}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.06 }}
-      whileHover={{ y: -6 }}
-    >
-      <Link
-        href={`/services/${slug}`}
-        className="service-catalog-card group relative flex h-full min-h-[390px] flex-col items-center overflow-hidden rounded-[20px] border p-6 text-center transition"
-      >
-        <div className="service-catalog-icon flex h-[88px] w-[88px] shrink-0 items-center justify-center rounded-full">
-          <Icon size={22} />
+        <div className="mb-[34px] flex items-end justify-between gap-9 max-[700px]:items-start max-[700px]:flex-col max-[700px]:gap-3">
+          <div>
+            <p className="services-eyebrow text-[13px] font-extrabold uppercase tracking-[.15em] text-ignisis-blue">Our capabilities</p>
+            <h2 className="mt-3 max-w-[620px] font-display text-[clamp(34px,4.2vw,52px)] leading-[1.08] tracking-[-.05em] text-ignisis-navy">Everything your next stage needs.</h2>
+          </div>
         </div>
+        <div className="grid grid-cols-3 gap-[18px] max-[980px]:grid-cols-2 max-[700px]:grid-cols-1 max-[700px]:gap-[14px]">
+          {services.map(({ id, slug, icon: Icon, title, description }, index) => {
+            const linkTone = 'border-ignisis-line bg-white'
+            const iconTone = 'border-ignisis-line bg-ignisis-ice text-ignisis-blue'
+            const indexTone = 'text-[#7885A3]'
+            const titleTone = 'text-ignisis-navy'
+            const descriptionTone = 'text-ignisis-muted'
+            const arrowTone = 'border-ignisis-blue bg-ignisis-blue text-white group-hover:border-ignisis-royal group-hover:bg-ignisis-royal'
 
-        <h3 className="service-catalog-title mt-5 text-xl font-semibold">
-          {title}
-        </h3>
-
-        <p className="service-catalog-description mt-3 line-clamp-4 text-sm leading-relaxed">
-          {description}
-        </p>
-
-        <span className="service-catalog-link mt-auto inline-flex min-h-[54px] w-full items-center justify-center gap-2 text-sm font-semibold transition">
-          Click For More Detail <ArrowRight size={17} />
-        </span>
-      </Link>
-    </motion.div>
-  )
-)}
+            return (
+              <motion.div
+                key={id}
+                className="min-w-0"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ delay: (index % 3) * 0.07, duration: 0.45 }}
+              >
+                <Link href={`/services/${slug}`} className={`group flex h-full min-h-[354px] flex-col items-stretch overflow-hidden rounded-[20px] border px-[23px] pt-[22px] shadow-[0_12px_30px_rgba(15,34,112,0.05)] transition duration-200 hover:-translate-y-[5px] hover:border-[#AFC5F8] hover:shadow-[0_20px_42px_rgba(15,34,112,0.11)] max-[980px]:min-h-[330px] max-[700px]:min-h-[320px] ${linkTone}`}>
+                  <span className={`flex min-h-[26px] items-center justify-between pt-0 text-[10px] uppercase tracking-[.13em] ${indexTone}`}>{String(index + 1).padStart(2, '0')}</span>
+                  <span className={`mt-[17px] grid h-[50px] w-[50px] place-items-center rounded-2xl border transition-colors ${iconTone}`}><Icon size={21} strokeWidth={1.8} /></span>
+                  <span className="mt-[17px] grid gap-2">
+                    <span className="text-[9px] font-extrabold uppercase tracking-[.12em] text-ignisis-blue">{serviceCategories[index]}</span>
+                    <strong className={`font-display text-[clamp(20px,1.65vw,24px)] font-semibold leading-[1.2] tracking-[-.04em] ${titleTone}`}>{title}</strong>
+                    <span className={`line-clamp-3 text-xs leading-[1.7] ${descriptionTone}`}>{description}</span>
+                  </span>
+                  <span className={`mt-auto flex h-[51px] flex-none items-center justify-between border-t px-[23px] text-xs font-semibold transition-colors group-hover:text-white ${arrowTone} -mx-[23px]`}>
+                    <span>Explore {title}</span><ArrowRight size={18} aria-hidden="true" />
+                  </span>
+                </Link>
+              </motion.div>
+            )
+          })}
         </div>
       </section>
-      {/* HOW WE WORK — process timeline */}
-<section className="service-process-section">
-  <div className="mx-auto max-w-7xl px-6 py-24">
-    <div className="mx-auto max-w-2xl text-center">
-      <p className="service-process-eyebrow text-xs font-semibold uppercase tracking-[0.18em] text-[#AFC5F8]">
+      <section className="border-y border-ignisis-line bg-[#F7F9FC] text-ignisis-navy">
+  <div className="mx-auto max-w-7xl px-6 py-[clamp(58px,7vw,82px)]">
+    <div className="max-w-[760px] text-left">
+      <p className="text-[13px] font-extrabold uppercase tracking-[.15em] text-ignisis-blue">
         How we work
       </p>
-      <h2 className="service-process-title mt-4 text-4xl font-bold text-[#071039] sm:text-5xl">
+      <h2 className="mt-4 font-display text-[clamp(34px,4vw,50px)] font-bold leading-[1.1] tracking-[-.045em] text-ignisis-navy">
         Same process, every service.
       </h2>
-      <p className="service-process-intro mt-5 leading-relaxed text-[#36405A]">
-        Whatever you bring us a website, a brand, a software idea it moves
-        through the same clear stages, so you always know what happens next.
+      <p className="mt-5 max-w-[680px] leading-relaxed text-ignisis-muted">
+        Whether it&apos;s a website, a brand or a software product, every project moves through clear stages so you know what happens next.
       </p>
     </div>
 
-    <div className="relative mt-16">
-      {/* connecting line */}
-
+    <div className="relative mt-12">
       <div className="grid gap-8 md:grid-cols-1 lg:grid-cols-5">
         {[
           { step: '01', title: 'Discovery call', text: 'We learn your business, goals and the real problem behind the request.' },
@@ -366,14 +279,14 @@ export default function Services() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.1 }}
-            className="service-process-step relative flex gap-4 lg:flex-col lg:gap-0"
+            className="relative flex min-h-[230px] gap-4 rounded-[18px] border border-ignisis-line bg-white p-[22px_18px] shadow-[0_10px_28px_rgba(15,34,112,0.04)] lg:flex-col lg:gap-0 max-[700px]:min-h-0 max-[700px]:p-[18px]"
           >
-        <span className="service-process-marker relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-sm font-bold shadow-[0_0_25px_rgba(46,93,230,0.12)]">
+        <span className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-ignisis-blue text-sm font-bold text-white shadow-[0_8px_20px_rgba(46,93,230,0.2)]">
               {step}
             </span>
             <div className="pt-1 lg:pt-5">
-              <h3 className="font-semibold text-[#071039]">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#36405A]">
+              <h3 className="font-semibold text-ignisis-navy">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ignisis-muted">
                 {text}
               </p>
             </div>
@@ -382,116 +295,27 @@ export default function Services() {
       </div>
     </div>
   </div>
-</section>
-
-{/* WHY WORK WITH US — qualitative facts, no fabricated numbers */}
-
+      </section>
 
       {/* FINAL CTA */}
-      <section className="services-final-cta">
-        <div className="services-cta-panel">
-          <div className="services-cta-rings" aria-hidden="true" />
-          <div className="services-cta-copy">
-            <p className="services-eyebrow">Ready when you are</p>
-            <h2>Tell us the problem. We&apos;ll figure out the service.</h2>
-            <p>Tell us what you want to build, improve or launch. We&apos;ll help you find the right next step.</p>
+      <section className="services-final-cta bg-white px-[38px] pb-[76px] pt-[10px] max-[760px]:px-6 max-[760px]:pb-[60px] max-[620px]:px-5 max-[620px]:pb-[52px]">
+        <div className="relative isolate mx-auto flex min-h-[270px] max-w-[1244px] items-center justify-between gap-[38px] overflow-hidden rounded-3xl bg-ignisis-royal px-[58px] py-[52px] text-white max-[900px]:px-[34px] max-[760px]:min-h-0 max-[760px]:flex-col max-[760px]:items-start max-[760px]:gap-[22px] max-[620px]:rounded-[21px] max-[620px]:px-[23px] max-[620px]:py-[32px]">
+          <div className="pointer-events-none absolute right-[10%] top-[-260px] z-0 h-[360px] w-[360px] rounded-full border border-[#AFC5F8]/20 shadow-[0_0_0_40px_rgba(175,197,248,0.04),0_0_0_80px_rgba(175,197,248,0.025)]" aria-hidden="true" />
+          <div className="relative z-10 max-w-[770px]">
+            <p className="text-[13px] font-extrabold uppercase tracking-[.15em] text-white">Ready when you are</p>
+            <h2 className="mt-[15px] font-display text-[clamp(32px,4.5vw,52px)] font-normal leading-[1.06] tracking-[-.055em] !text-white">
+              Not sure what to tackle first?
+            </h2>
+            <p className="mt-3 max-w-[680px] text-base leading-[1.65] text-[#E6EDFD]">Share where you want your business to go. We&apos;ll help shape a clear digital plan to get you there.</p>
           </div>
-          <div className="services-cta-actions">
-            <Link href="/contact" className="services-cta-primary">
-              Discuss Your Project <ArrowRight size={18} />
-            </Link>
-            <Link href="/contact" className="services-cta-secondary">
-              Request a Free Audit <ArrowRight size={18} />
+          <div className="relative z-10 grid min-w-[220px] gap-2.5 max-[620px]:w-full">
+            <Link href="/contact" className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-button border border-white bg-white px-[21px] text-sm font-normal text-ignisis-navy shadow-[0_12px_25px_rgba(0,0,0,0.14)] transition hover:-translate-y-0.5 hover:bg-[#E6EDFD]">
+              Discuss Your Project <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* SERVICE DETAIL MODAL */}
-      <AnimatePresence>
-        {active && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
-          >
-            {/* backdrop */}
-            <motion.div
-              onClick={() => setActiveId(null)}
-              className="absolute inset-0 bg-[#050d1c]/80 backdrop-blur-sm"
-            />
-
-            {/* panel */}
-            <motion.div
-              initial={{ opacity: 0, y: 24, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.97 }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
-className="custom-scrollbar relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/10 bg-[#0F2270] shadow-2xl"            >
-              <div className={`relative bg-gradient-to-br ${active.color} p-5 sm:p-9`}>
-                <button
-                  type="button"
-                  onClick={() => setActiveId(null)}
-                  className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#071039]/60 text-slate-300 transition hover:border-[#2E5DE6]/50 hover:text-white sm:right-5 sm:top-5"
-                  aria-label="Close"
-                >
-                  <X size={17} />
-                </button>
-
-                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#071039]/60 text-[#AFC5F8]">
-                  <active.icon size={26} />
-                </div>
-
-                <h3 className="mt-6 max-w-md pr-10 text-2xl font-bold sm:text-3xl">
-                  {active.title}
-                </h3>
-                <p className="mt-3 max-w-lg leading-relaxed text-slate-300">
-                  {active.description}
-                </p>
-              </div>
-
-              <div className="p-5 sm:p-9">
-                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#AFC5F8]">
-                  What&apos;s included
-                </p>
-
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                  {active.includes.map((item) => (
-                    <div
-                      key={item}
-                      className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.025] p-4"
-                    >
-                      <Check size={16} className="mt-0.5 shrink-0 text-[#2E5DE6]" />
-                      <span className="text-sm leading-relaxed text-slate-200">
-                        {item}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-7 rounded-xl border border-[#2E5DE6]/20 bg-[#2E5DE6]/5 p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#AFC5F8]">
-                    Ideal for
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-200">
-                    {active.idealFor}
-                  </p>
-                </div>
-
-                <Link
-                  href="/contact"
-                  className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2E5DE6] px-6 py-3.5 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#1A3BB0] sm:w-auto"
-                >
-                  Discuss This Service
-                  <ArrowRight size={18} />
-                </Link>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </main>
   )
 }

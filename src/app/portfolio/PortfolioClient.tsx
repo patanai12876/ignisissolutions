@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   AnimatePresence,
   motion,
@@ -37,6 +37,9 @@ export default function PortfolioPage() {
   )
   const [activeImageIndex, setActiveImageIndex] = useState(0)
   const [featuredIndex, setFeaturedIndex] = useState(0)
+  const caseStudyDialogRef = useRef<HTMLDivElement>(null)
+  const caseStudyCloseRef = useRef<HTMLButtonElement>(null)
+  const returnFocusRef = useRef<HTMLElement | null>(null)
 
   const categories = useMemo(
     () => ['all', ...Array.from(new Set(projects.map((project) => project.category)))],
@@ -66,9 +69,11 @@ export default function PortfolioPage() {
   useEffect(() => {
     if (!selectedProject) return
 
+    const previousOverflow = document.body.style.overflow
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setSelectedProjectId(null)
+        return
       }
 
       if (event.key === 'ArrowRight') {
@@ -82,18 +87,44 @@ export default function PortfolioPage() {
           current === 0 ? selectedProject.images.length - 1 : current - 1
         )
       }
+
+      if (event.key === 'Tab' && caseStudyDialogRef.current) {
+        const focusable = Array.from(
+          caseStudyDialogRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((element) => element.getClientRects().length > 0)
+
+        if (!focusable.length) {
+          event.preventDefault()
+          caseStudyDialogRef.current.focus()
+          return
+        }
+
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+        if (event.shiftKey && (document.activeElement === first || !caseStudyDialogRef.current.contains(document.activeElement))) {
+          event.preventDefault()
+          last.focus()
+        } else if (!event.shiftKey && (document.activeElement === last || !caseStudyDialogRef.current.contains(document.activeElement))) {
+          event.preventDefault()
+          first.focus()
+        }
+      }
     }
 
     document.body.style.overflow = 'hidden'
+    caseStudyCloseRef.current?.focus()
     window.addEventListener('keydown', handleKeyDown)
 
     return () => {
-      document.body.style.overflow = ''
+      document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', handleKeyDown)
     }
   }, [selectedProject])
 
   const openProject = (projectId: string) => {
+    returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
     setSelectedProjectId(projectId)
     setActiveImageIndex(0)
   }
@@ -368,9 +399,9 @@ export default function PortfolioPage() {
                     <button
                       type="button"
                       onClick={() => openProject(project.id)}
-                      className="portfolio-view-gallery inline-flex items-center gap-2 text-sm font-semibold text-[#1A3BB0] transition hover:text-[#2E5DE6]"
+                      className="portfolio-case-study-button inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#2E5DE6] px-4 text-sm font-medium text-white shadow-[0_7px_18px_rgba(46,93,230,0.2)] transition hover:-translate-y-0.5 hover:bg-[#1A3BB0]"
                     >
-                      View Case Study <ArrowRight size={15} />
+                      View case study <ArrowUpRight size={16} />
                     </button>
 
                     {project.liveUrl && (
@@ -380,7 +411,7 @@ export default function PortfolioPage() {
                         rel="noopener noreferrer"
                         className="portfolio-live-demo inline-flex items-center gap-1 text-sm font-medium text-[#36405A] transition hover:text-[#2E5DE6]"
                       >
-                        Live Demo <ArrowUpRight size={14} />
+                        Live website <ArrowUpRight size={14} />
                       </a>
                     )}
                   </div>
@@ -398,10 +429,7 @@ export default function PortfolioPage() {
           <div className="portfolio-cta-copy">
             <p>Ready when you are</p>
             <h2>Have a project that deserves this level of attention?</h2>
-            <span>
-              Let&apos;s turn your business idea into a clear, thoughtful digital
-              experience built around the people who will use it.
-            </span>
+            <span>Share where you want your business to go. We&apos;ll help shape a clear digital plan to get you there.</span>
           </div>
           <div className="portfolio-cta-actions">
             <Link href="/contact" className="portfolio-cta-primary">
@@ -415,17 +443,20 @@ export default function PortfolioPage() {
       </section>
 
       {/* FULL PROJECT GALLERY MODAL */}
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={() => {
+        returnFocusRef.current?.focus()
+        returnFocusRef.current = null
+      }}>
         {selectedProject && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeProject}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#071039]/25 p-2 sm:p-4"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#071039]/45 p-2 sm:p-4"
             role="dialog"
             aria-modal="true"
-            aria-label={`${selectedProject.title} case study`}
+            aria-labelledby="portfolio-case-study-title"
           >
             <motion.div
               initial={{ opacity: 0, y: 28, scale: 0.98 }}
@@ -433,11 +464,16 @@ export default function PortfolioPage() {
               exit={{ opacity: 0, y: 28, scale: 0.98 }}
               transition={{ duration: 0.3 }}
               onClick={(event) => event.stopPropagation()}
-              className="relative flex max-h-[94dvh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-[#dce4f4] bg-white text-[#071039] shadow-[0_28px_90px_rgba(7,16,57,0.24)] sm:rounded-3xl"
+              ref={caseStudyDialogRef}
+              tabIndex={-1}
+              className="relative flex max-h-[94dvh] w-full max-w-7xl flex-col overflow-hidden rounded-2xl border border-[#dce4f4] bg-white text-[#071039] shadow-[0_28px_90px_rgba(7,16,57,0.24)] sm:rounded-3xl"
             >
               <div className="flex items-center justify-between border-b border-[#e5eaf3] bg-white px-4 py-3.5 sm:px-7 sm:py-4">
                 <div className="min-w-0 pr-4">
-                  <h2 className="truncate text-base font-bold sm:text-xl">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#2E5DE6] sm:text-[11px]">
+                    Case study · {categoryLabels[selectedProject.category] || selectedProject.category}
+                  </p>
+                  <h2 id="portfolio-case-study-title" className="mt-1 truncate text-base font-bold text-[#0F2270] sm:text-xl">
                     {selectedProject.title}
                   </h2>
                 </div>
@@ -445,148 +481,88 @@ export default function PortfolioPage() {
                 <button
                   type="button"
                   onClick={closeProject}
+                  ref={caseStudyCloseRef}
                   aria-label="Close project case study"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#2E5DE6] bg-[#2E5DE6] text-white shadow-[0_4px_12px_rgba(46,93,230,0.22)] transition hover:border-[#1A3BB0] hover:bg-[#1A3BB0] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E5DE6]"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#dce4f4] bg-white text-[#0F2270] transition hover:border-[#2E5DE6] hover:bg-[#f7f9ff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E5DE6]"
                 >
                   <X size={20} />
                 </button>
               </div>
 
-              <div className="min-h-0 flex-1 overflow-y-auto">
-                <section className="px-4 pb-5 pt-6 sm:px-8 sm:pb-7 sm:pt-8">
-                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#1A3BB0]">Project overview</p>
-                  <p className="mt-3 max-w-3xl text-sm leading-7 text-[#52617f] sm:text-base">
-                    {selectedProject.description}
-                  </p>
-                </section>
-
-                <section className="border-y border-[#e5eaf3] bg-[#f7f9ff] px-4 py-5 sm:px-8 sm:py-7">
-                  <div className="mb-4 flex items-center justify-between gap-4">
-                    <div>
-                      <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#1A3BB0]">Project gallery</p>
-                      <p className="mt-1 text-xs text-[#71809e]">Screenshot {activeImageIndex + 1} of {selectedProject.images.length}</p>
+              <div className="min-h-0 flex-1 overflow-y-auto bg-white">
+                <div className="grid gap-5 p-4 sm:p-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-6 lg:p-7">
+                  <section className="min-w-0">
+                    <div className="mb-4 flex items-center justify-between gap-4">
+                      <div>
+                        <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#1A3BB0] sm:text-[11px]">Project gallery</p>
+                        <p className="mt-1 text-xs text-[#71809e]">Screenshot {activeImageIndex + 1} of {selectedProject.images.length}</p>
+                      </div>
+                      {selectedProject.images.length > 1 && (
+                        <div className="flex gap-2">
+                          <button type="button" onClick={previousImage} aria-label="Show previous screenshot" className="flex h-9 w-9 items-center justify-center rounded-full border border-[#dce4f4] bg-white text-[#1A3BB0] transition hover:border-[#2E5DE6] hover:bg-[#f7f9ff]"><ChevronLeft size={18} /></button>
+                          <button type="button" onClick={nextImage} aria-label="Show next screenshot" className="flex h-9 w-9 items-center justify-center rounded-full border border-[#dce4f4] bg-white text-[#1A3BB0] transition hover:border-[#2E5DE6] hover:bg-[#f7f9ff]"><ChevronRight size={18} /></button>
+                        </div>
+                      )}
                     </div>
+
+                    <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-[#dce4f4] bg-[#f7f9ff]">
+                      <AnimatePresence mode="wait">
+                        <MotionImage
+                          fill
+                          key={activeImageIndex}
+                          initial={{ opacity: 0, scale: 0.985 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 1.015 }}
+                          transition={{ duration: 0.28 }}
+                          src={selectedProject.images[activeImageIndex].trim()}
+                          alt={`${selectedProject.title} project screenshot ${activeImageIndex + 1}`}
+                          sizes="(max-width: 768px) 100vw, 55vw"
+                          className="object-contain"
+                        />
+                      </AnimatePresence>
+                    </div>
+
                     {selectedProject.images.length > 1 && (
-                      <div className="flex gap-2">
-                        <button
-                          type="button"
-                          onClick={previousImage}
-                          aria-label="Show previous screenshot"
-                          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#2E5DE6] bg-[#2E5DE6] text-white shadow-[0_4px_12px_rgba(46,93,230,0.18)] transition hover:border-[#1A3BB0] hover:bg-[#1A3BB0] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E5DE6]"
-                        >
-                          <ChevronLeft size={20} />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={nextImage}
-                          aria-label="Show next screenshot"
-                          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#2E5DE6] bg-[#2E5DE6] text-white shadow-[0_4px_12px_rgba(46,93,230,0.18)] transition hover:border-[#1A3BB0] hover:bg-[#1A3BB0] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E5DE6]"
-                        >
-                          <ChevronRight size={20} />
-                        </button>
+                      <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+                        {selectedProject.images.map((image, index) => (
+                          <button key={`${image}-${index}`} type="button" onClick={() => setActiveImageIndex(index)} aria-label={`Show project screenshot ${index + 1}`} aria-current={index === activeImageIndex} className={`relative aspect-video w-20 shrink-0 overflow-hidden rounded-lg border transition sm:w-28 ${index === activeImageIndex ? 'border-[#2E5DE6] ring-2 ring-[#2E5DE6]/15' : 'border-[#dce4f4] opacity-70 hover:opacity-100'}`}>
+                            <Image fill src={image.trim()} alt="" sizes="112px" className="object-cover" />
+                          </button>
+                        ))}
                       </div>
                     )}
-                  </div>
 
-                  <div className="relative mx-auto aspect-video w-full max-w-5xl overflow-hidden rounded-xl border border-[#dce4f4] bg-white">
-                    <AnimatePresence mode="wait">
-                      <MotionImage
-                        fill
-                        key={activeImageIndex}
-                        initial={{ opacity: 0, scale: 0.985 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 1.015 }}
-                        transition={{ duration: 0.28 }}
-                        src={selectedProject.images[activeImageIndex].trim()}
-                        alt={`${selectedProject.title} project screenshot ${activeImageIndex + 1}`}
-                        sizes="(max-width: 768px) 100vw, 90vw"
-                        className="object-contain"
-                      />
-                    </AnimatePresence>
-                  </div>
+                    <p className="mt-4 text-sm leading-6 text-[#52617f] sm:text-base">{selectedProject.description}</p>
+                  </section>
 
-                  {selectedProject.images.length > 1 && (
-                    <div className="mx-auto mt-4 flex max-w-5xl gap-2 overflow-x-auto pb-1">
-                      {selectedProject.images.map((image, index) => (
-                        <button
-                          key={`${image}-${index}`}
-                          type="button"
-                          onClick={() => setActiveImageIndex(index)}
-                          aria-label={`Show project screenshot ${index + 1}`}
-                          aria-current={index === activeImageIndex}
-                          className={`relative aspect-video w-24 shrink-0 overflow-hidden rounded-lg border transition sm:w-32 ${
-                            index === activeImageIndex
-                              ? 'border-[#2E5DE6] ring-2 ring-[#2E5DE6]/15'
-                              : 'border-[#dce4f4] opacity-70 hover:opacity-100'
-                          }`}
-                        >
-                          <Image
-                            fill
-                            src={image.trim()}
-                            alt=""
-                            sizes="128px"
-                            className="object-cover"
-                          />
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </section>
-
-                <section className="grid gap-3 px-4 py-5 sm:grid-cols-2 sm:gap-4 sm:px-8 sm:py-7">
-                  <article className="rounded-2xl border border-[#e0e6f2] bg-white p-4 sm:p-5">
-                    <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#1A3BB0]">The challenge</p>
-                    <p className="mt-3 text-sm leading-6 text-[#52617f]">{selectedProject.caseStudy.challenge}</p>
-                  </article>
-                  <article className="rounded-2xl border border-[#e0e6f2] bg-white p-4 sm:p-5">
-                    <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#1A3BB0]">Our solution</p>
-                    <p className="mt-3 text-sm leading-6 text-[#52617f]">{selectedProject.caseStudy.solution}</p>
-                  </article>
-                  <article className="rounded-2xl border border-[#e0e6f2] bg-white p-4 sm:p-5">
-                    <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#1A3BB0]">Final result</p>
-                    <p className="mt-3 text-sm leading-6 text-[#52617f]">{selectedProject.caseStudy.result}</p>
+                  <section className="grid content-start gap-3 sm:gap-4">
+                    <article className="rounded-2xl border border-[#dce4f4] bg-[#fbfcff] p-4 sm:p-5">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#2E5DE6] sm:text-[11px]">The challenge</p>
+                      <p className="mt-2.5 text-sm leading-6 text-[#33446c]">{selectedProject.caseStudy.challenge}</p>
+                    </article>
+                    <article className="rounded-2xl border border-[#dce4f4] bg-[#fbfcff] p-4 sm:p-5">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#2E5DE6] sm:text-[11px]">The approach</p>
+                      <p className="mt-2.5 text-sm leading-6 text-[#33446c]">{selectedProject.caseStudy.solution}</p>
+                    </article>
+                    <article className="rounded-2xl border border-[#dce4f4] bg-[#fbfcff] p-4 sm:p-5">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#2E5DE6] sm:text-[11px]">Delivered</p>
+                      <p className="mt-2.5 text-sm leading-6 text-[#33446c]">{selectedProject.caseStudy.result}</p>
+                    </article>
+                    <article className="rounded-2xl border border-[#dce4f4] bg-[#fbfcff] p-4 sm:p-5">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#2E5DE6] sm:text-[11px]">Technologies</p>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {selectedProject.techStack.map((tech) => (
+                          <span key={tech} className="rounded-full border border-[#dce4f4] bg-white px-3 py-1.5 text-xs font-medium text-[#52617f]">{tech}</span>
+                        ))}
+                      </div>
+                    </article>
                     {selectedProject.liveUrl && (
-                      <a
-                        href={selectedProject.liveUrl.trim()}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#1A3BB0] transition hover:text-[#2E5DE6]"
-                      >
+                      <a href={selectedProject.liveUrl.trim()} target="_blank" rel="noopener noreferrer" className="portfolio-modal-live-link inline-flex min-h-11 w-fit items-center justify-center gap-2 rounded-xl bg-[#2E5DE6] px-5 text-sm font-medium text-white transition hover:bg-[#1A3BB0]">
                         Visit live website <ExternalLink size={15} />
                       </a>
                     )}
-                  </article>
-                  <article className="rounded-2xl border border-[#e0e6f2] bg-white p-4 sm:p-5">
-                    <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#1A3BB0]">Services &amp; technologies</p>
-                    <p className="mt-3 text-sm text-[#52617f]">
-                      {categoryLabels[selectedProject.category] || selectedProject.category}
-                    </p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {selectedProject.techStack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-full border border-[#dce4f4] bg-[#f7f9ff] px-3 py-1.5 text-xs font-medium text-[#33446c]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </article>
-                </section>
-
-                <section className="mx-4 mb-5 flex flex-col gap-4 rounded-2xl bg-[#1A3BB0] p-5 sm:mx-8 sm:mb-8 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#DCE6FF]">Have a similar project?</p>
-                    <p className="mt-2 text-lg font-semibold text-white">Let&apos;s talk about what you&apos;re building.</p>
-                  </div>
-                  <Link
-                    href="/contact"
-                    onClick={closeProject}
-                    className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-[#1A3BB0] transition hover:bg-[#E6EDFD]"
-                  >
-                    Discuss a project <ArrowRight size={16} />
-                  </Link>
-                </section>
+                  </section>
+                </div>
               </div>
             </motion.div>
           </motion.div>

@@ -9,40 +9,28 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // DARK BASE
-        background: '#0f172a', // slate-900
-        surface: '#111827', // gray-900 card bg
-
-        // PRIMARY BRAND (dark-friendly)
-        primary: '#4f7cff',   // modern indigo-blue
-        secondary: '#3b82f6',
-        accent: '#22d3ee',
-
-        // TEXT (FIXED for dark UI)
-        'text-primary': '#f8fafc',
-        'text-secondary': '#94a3b8',
+        ignisis: {
+          blue: '#2E5DE6',
+          royal: '#1A3BB0',
+          navy: '#0F2270',
+          cyan: '#17A2C7',
+          'cyan-light': '#66D4EB',
+          ice: '#EEF3FF',
+          line: '#DCE3F2',
+          muted: '#52617F',
+        },
       },
 
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
+        sans: ['var(--font-poppins)', 'sans-serif'],
+        display: ['var(--font-montserrat)', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
-
-      animation: {
-        'fade-in': 'fadeIn 1s ease-in-out',
-        'slide-up': 'slideUp 0.8s ease-out',
+      borderRadius: {
+        card: '24px',
+        button: '14px',
       },
 
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        slideUp: {
-          '0%': { transform: 'translateY(30px)', opacity: '0' },
-          '100%': { transform: 'translateY(0)', opacity: '1' },
-        },
-      },
     },
   },
   plugins: [],

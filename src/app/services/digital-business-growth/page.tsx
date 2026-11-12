@@ -13,6 +13,7 @@ import {
   Lightbulb,
   Zap,
 } from 'lucide-react'
+import { socialPreviewImage } from '@/data/socialMetadata'
 
 export const metadata = {
   title: 'Digital Business Growth Services in Lahore | Ignisis Solutions',
@@ -42,12 +43,14 @@ export const metadata = {
     siteName: 'Ignisis Solutions',
     type: 'website',
     locale: 'en_PK',
+    images: [socialPreviewImage],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Digital Business Growth Services in Lahore | Ignisis Solutions',
     description:
       'Strategic digital growth solutions designed to help businesses attract customers, improve conversions and grow consistently.',
+    images: ['/og-image.png'],
   },
 }
 

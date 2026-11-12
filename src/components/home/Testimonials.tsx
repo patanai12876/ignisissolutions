@@ -1,13 +1,14 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 
 const reviews = [
-  { quote: 'Working with Ignisis Solutions was a smooth and professional experience. They understood our requirements quickly and delivered a modern digital presence that represents our construction business really well.', name: 'Seco', role: 'Construction Company' },
-  { quote: 'Ignisis Solutions did an excellent job understanding our brand and presenting our E-bike business in a clean and modern way. The communication was clear throughout the project and we are very happy with the final result.', name: 'Evoo', role: 'E-Bikes Company' },
-  { quote: 'The team understood our business and created a professional online presence that reflects the quality of our tensile shade solutions. The design is clean, modern and easy for our customers to navigate.', name: 'Tensile Shades', role: 'Tensile Shades Company' },
-  { quote: 'Ignisis Solutions turned our ideas into a professional digital experience that feels both modern and practical. They were responsive, creative and paid attention to the small details that made a big difference.', name: 'TTT Global Services', role: 'International Company' },
-  { quote: 'From the initial discussion to the final delivery, the process was straightforward and well organized. The team brought a fresh perspective to our brand and delivered a website that looks professional and works beautifully.', name: 'M.Burhan', role: 'Growing Business' },
+  { quote: "They did an amazing job with my brand's branding and marketing. After running paid ads my brand started getting much more attention and visibility.", name: 'Muhammad Ali', avatar: '/reviews/ali.png' },
+  { quote: "Great experience with Ignisis Solutions! They did an excellent job with our website. Their marketing services were great. Highly professional, creative, and recommended for quality services.", name: 'TTT Global Services', avatar: '/reviews/TTT.jpg' },
+  { quote: "We've been working with Ignisis Solutions for almost a year for our marketing and lead generation, and the experience has been really good so far. The team understands our requirements, communicates well, and we've seen a noticeable ...", name: 'Muhammad Irfan', avatar: '/clients/muhammad-irfan-review.png' },
+  { quote: "We've been working with Ignisis Solutions for over 5 years, and the experience has been excellent. Their team is professional, reliable, and always delivers high-quality work on time. From website development to digital marketing, they ...", name: 'SECO', avatar: '/reviews/sco.png' },
+  { quote: 'Working with them was a great experience. They really understood our goals and delivered excellent website results. Professional, responsive, and easy to work with. Highly recommended.', name: 'S.Z Tensile', avatar: '/reviews/SZ.png' },
 ]
 
 function GoogleMark() {
@@ -17,22 +18,22 @@ function GoogleMark() {
 export default function Testimonials({ className = '' }: { className?: string }) {
  const [index, setIndex] = useState(0)
  const [paused, setPaused] = useState(false)
- const [focused, setFocused] = useState(false)
- const [optedIn, setOptedIn] = useState(false)
  useEffect(() => {
-   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-   if (reducedMotion.matches && !optedIn) setPaused(true)
-   if (paused || focused || (reducedMotion.matches && !optedIn)) return
-   const timer = window.setInterval(() => setIndex((current) => (current + 1) % reviews.length), 4000)
+   if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+   const timer = window.setInterval(() => setIndex((current) => (current + 1) % reviews.length), 3500)
    return () => window.clearInterval(timer)
- }, [paused, focused, optedIn])
+ }, [paused])
  const select = (next: number) => setIndex((next + reviews.length) % reviews.length)
 
  return <section className={`section reviews ${className}`.trim()} id="reviews"><div className="section-inner">
-   <div className="review-top"><div className="section-heading"><span className="eyebrow">Client reviews</span><h2>What our clients say.</h2></div><div className="rating"><GoogleMark /><span className="rating-label">Google reviews</span><b aria-label="5 out of 5 stars">★★★★★</b></div></div>
-   <div className={`review-carousel ${optedIn ? 'review-motion-opt-in' : ''}`} aria-label="Client review carousel" onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false) }}>
-     <div className="review-stage" aria-live="off">{reviews.map((review, i) => <article className={`review-card ${i === index ? 'is-active' : ''}`} aria-hidden={i !== index} key={review.name}><div className="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“{review.quote}”</blockquote><div className="review-person"><span className="review-avatar" aria-hidden="true">{review.name.charAt(0)}</span><span><strong>{review.name}</strong><small>{review.role}</small></span></div></article>)}</div>
-     <div className="review-controls" aria-label="Review controls"><button className="review-control" type="button" aria-label="Previous review" onClick={() => select(index - 1)}>←</button><div className="review-dots" aria-label="Choose a review">{reviews.map((review, i) => <button className="review-dot" type="button" key={review.name} aria-label={`Show review ${i + 1}`} aria-current={i === index} onClick={() => select(i)} />)}</div><button className="review-control" type="button" aria-label="Next review" onClick={() => select(index + 1)}>→</button><button className="review-control review-pause" type="button" aria-pressed={paused} onClick={() => { if (paused) setOptedIn(true); setPaused((current) => !current) }}>{paused ? 'Play' : 'Pause'}</button></div>
+   <div className="review-top"><div className="section-heading"><span className="eyebrow">Kind words, real partnerships</span><h2>What our clients say.</h2></div><a className="rating" href="https://maps.app.goo.gl/FqqMdUWNSQitXJNKA" target="_blank" rel="noopener noreferrer" aria-label="Visit Ignisis Solutions Google profile"><GoogleMark /><span className="rating-label">Find us on Google</span><b aria-hidden="true">↗</b></a></div>
+     <div className="review-carousel" aria-label="Client review carousel">
+     <div className="review-stage" aria-live="off">{reviews.map((review, i) => {
+       const offset = (i - index + reviews.length) % reviews.length
+       const position = offset === 0 ? 'is-active' : offset === 1 ? 'is-next' : offset === reviews.length - 1 ? 'is-previous' : 'is-hidden'
+       return <article className={`review-card ${position}`} aria-hidden={position === 'is-hidden'} key={review.name}><div className="review-card-source"><GoogleMark /><span>Google review excerpt</span><span className="stars" aria-label="5 out of 5 stars">★★★★★</span></div><blockquote>“{review.quote}”</blockquote><div className="review-person"><Image className="review-avatar" src={review.avatar} alt="" width={42} height={42} /><span><strong>{review.name}</strong></span></div></article>
+     })}</div>
+     <div className="review-controls" aria-label="Review controls"><button className="review-control" type="button" aria-label="Previous review" onClick={() => select(index - 1)}>←</button><div className="review-dots" aria-label="Choose a review">{reviews.map((review, i) => <button className="review-dot" type="button" key={review.name} aria-label={`Show review ${i + 1}`} aria-current={i === index} onClick={() => select(i)} />)}</div><button className="review-control" type="button" aria-label="Next review" onClick={() => select(index + 1)}>→</button><button className="review-control review-pause" type="button" aria-pressed={paused} onClick={() => setPaused((current) => !current)}>{paused ? 'Play' : 'Pause'}</button></div>
    </div>
  </div></section>
 }

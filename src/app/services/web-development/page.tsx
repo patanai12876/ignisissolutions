@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Zap,
 } from 'lucide-react'
+import { socialPreviewImage } from '@/data/socialMetadata'
 
 export const metadata = {
   title: 'Web Development Company in Lahore | Custom Websites – Ignisis Solutions',
@@ -39,12 +40,14 @@ export const metadata = {
     siteName: 'Ignisis Solutions',
     type: 'website',
     locale: 'en_PK',
+    images: [socialPreviewImage],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Web Development Services in Lahore | Ignisis Solutions',
     description:
       'Custom, fast and SEO-friendly websites and web applications built around your business goals.',
+    images: ['/og-image.png'],
   },
 }
 

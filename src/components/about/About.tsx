@@ -57,8 +57,7 @@ const approach = [
 
 export default function About() {
   return (
-    <main className="about-page overflow-x-hidden bg-[#071039] pt-20 text-white lg:pt-24">
-      {/* Keep the existing About hero intact. */}
+    <main className="about-page overflow-x-hidden bg-white text-[#0F2270]">
       <section className="about-hero relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0">
           <div className="about-hero-glow absolute left-1/2 top-0 h-[26rem] w-[40rem] -translate-x-1/2 rounded-full blur-[140px]" />
@@ -258,9 +257,9 @@ export default function About() {
             viewport={{ once: true, amount: 0.25 }}
           >
             <p className="about-eyebrow">Ready when you are</p>
-            <h2>Let&apos;s create something your business can grow with.</h2>
+            <h2>Ready to make your next move count?</h2>
             <p className="about-cta-copy">
-              Tell us what you want to build, improve or launch. We&apos;ll help you find the right next step.
+              Share where you want your business to go. We&apos;ll help shape a clear digital plan to get you there.
             </p>
           </motion.div>
           <div className="about-cta-actions">

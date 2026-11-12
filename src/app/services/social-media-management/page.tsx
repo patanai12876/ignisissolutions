@@ -13,6 +13,7 @@ import {
   Users,
   Megaphone,
 } from 'lucide-react'
+import { socialPreviewImage } from '@/data/socialMetadata'
 
 export const metadata = {
   title: 'Social Media Management in Lahore | Social Media Marketing – Ignisis Solutions',
@@ -43,12 +44,14 @@ export const metadata = {
     siteName: 'Ignisis Solutions',
     type: 'website',
     locale: 'en_PK',
+    images: [socialPreviewImage],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Social Media Management Services in Lahore | Ignisis Solutions',
     description:
       'Strategic social media management and content marketing designed to build your online presence and support business growth.',
+    images: ['/og-image.png'],
   },
 }
 

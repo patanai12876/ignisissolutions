@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   Layers3,
 } from 'lucide-react'
+import { socialPreviewImage } from '@/data/socialMetadata'
 
 export const metadata = {
   title: 'SaaS Development Company in Lahore | SaaS Solutions – Ignisis Solutions',
@@ -45,12 +46,14 @@ export const metadata = {
     siteName: 'Ignisis Solutions',
     type: 'website',
     locale: 'en_PK',
+    images: [socialPreviewImage],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'SaaS Development Company in Lahore | Ignisis Solutions',
     description:
       'Build scalable SaaS products with custom development, secure architecture, subscriptions and cloud deployment.',
+    images: ['/og-image.png'],
   },
 }
 

@@ -88,9 +88,9 @@ export default function WhatsAppButton() {
         whileTap={{ scale: 0.94 }}
         aria-label={isOpen ? 'Close WhatsApp support' : 'Open WhatsApp support'}
         aria-expanded={isOpen}
-        className="relative flex h-[4.25rem] w-[4.25rem] items-center justify-center rounded-full border-2 border-emerald-400 bg-emerald-600 text-white shadow-[0_8px_30px_rgba(16,185,129,0.38)] transition-colors hover:bg-emerald-500"
+        className="relative flex h-[4.25rem] w-[4.25rem] items-center justify-center rounded-full border-2 border-[#6E92F2] bg-[#2E5DE6] text-white shadow-[0_8px_30px_rgba(46,93,230,0.38)] transition-colors hover:bg-[#1A3BB0]"
       >
-        <span className="absolute -right-0.5 -top-0.5 h-4 w-4 rounded-full border-[3px] border-[#071039] bg-emerald-400" />
+        <span className="absolute -right-0.5 -top-0.5 h-4 w-4 rounded-full border-[3px] border-[#071039] bg-[#66D4EB]" />
         {isOpen ? <X size={25} aria-hidden="true" /> : <MessageSquare size={25} aria-hidden="true" />}
       </motion.button>
     </div>

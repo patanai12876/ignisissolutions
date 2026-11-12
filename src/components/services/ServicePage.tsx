@@ -14,22 +14,6 @@ const pageCopy = {
     audienceIntro: 'Branding is most useful when your business needs a clearer identity, a stronger presentation or a consistent way to communicate across channels.',
     cta: 'Build a stronger brand',
   },
-  'business-consultancy': {
-    eyebrow: 'Business consultancy in Lahore',
-    title: 'Make clearer decisions', accent: 'about what comes next.',
-    description: 'Get practical guidance on your digital priorities, from websites and marketing to technology choices and business growth opportunities.',
-    audience: ['Founders deciding what to build next', 'Businesses unsure where digital investment should go', 'Teams needing an actionable plan across multiple channels'],
-    audienceIntro: 'Consultancy helps when the opportunity is clear but the next steps, priorities or technology choices are not.',
-    cta: 'Talk through your goals',
-  },
-  'custom-software-development': {
-    eyebrow: 'Custom software development in Lahore',
-    title: 'Software shaped', accent: 'around your workflow.',
-    description: 'Turn complex processes and specific business requirements into practical software, internal tools and web applications built for your team.',
-    audience: ['Teams relying on repetitive manual processes', 'Businesses whose off-the-shelf tools no longer fit', 'Organizations needing connected dashboards or custom workflows'],
-    audienceIntro: 'Custom software is a strong fit when existing tools create friction or your processes need a solution designed around them.',
-    cta: 'Discuss your software idea',
-  },
   'digital-business-growth': {
     eyebrow: 'Digital business growth services',
     title: 'Connect your digital work', accent: 'to business growth.',
@@ -45,22 +29,6 @@ const pageCopy = {
     audience: ['Businesses looking to strengthen online visibility', 'Teams needing coordinated SEO and paid campaigns', 'Companies ready to build a more consistent source of enquiries'],
     audienceIntro: 'Digital marketing is most effective when your business knows who it needs to reach and is ready to give that audience a useful next step.',
     cta: 'Grow your business',
-  },
-  'ecommerce-solutions': {
-    eyebrow: 'E-commerce development in Lahore',
-    title: 'Make online shopping', accent: 'easier for your customers.',
-    description: 'Build an online store that presents your products clearly, works smoothly across devices and supports a simpler path to purchase.',
-    audience: ['Retailers moving products online', 'Brands needing a better shopping experience', 'Businesses planning a new store or ecommerce redesign'],
-    audienceIntro: 'E-commerce development suits businesses that want to sell online with a store experience shaped around their products and customers.',
-    cta: 'Plan your online store',
-  },
-  'graphic-designing': {
-    eyebrow: 'Graphic design services in Lahore',
-    title: 'Make every message', accent: 'clear and memorable.',
-    description: 'Use purposeful visual design to communicate your offer, support campaigns and keep your brand recognizable across digital and print.',
-    audience: ['Businesses creating new campaign materials', 'Teams needing consistent social media graphics', 'Organizations preparing brochures, presentations or print collateral'],
-    audienceIntro: 'Graphic design helps when your business has something important to communicate and needs visuals that make it easier to understand.',
-    cta: 'Discuss your design needs',
   },
   'saas-development': {
     eyebrow: 'SaaS development company in Lahore',
@@ -102,7 +70,7 @@ export default function ServicePage({ service, features }: { service: keyof type
 
   return (
     <ServiceMotionProvider>
-      <main className="service-detail-page service-page-redesign overflow-x-hidden bg-white text-[#071039]">
+      <main className="service-detail-page overflow-x-hidden bg-white text-ignisis-navy">
         <section className="service-page-hero relative overflow-hidden bg-white">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             <div className="absolute inset-0 bg-[linear-gradient(rgba(7,16,57,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(7,16,57,0.035)_1px,transparent_1px)] bg-[size:52px_52px] [mask-image:linear-gradient(90deg,transparent,#000_22%,#000_85%,transparent)]" />
@@ -120,10 +88,10 @@ export default function ServicePage({ service, features }: { service: keyof type
               </h1>
               <p className="mt-6 max-w-2xl text-base leading-8 text-[#52617f] sm:text-lg">{copy.description}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/contact" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#2E5DE6] px-7 text-sm font-bold text-white shadow-[0_9px_22px_rgba(46,93,230,0.24)] transition hover:-translate-y-0.5 hover:bg-[#1A3BB0] hover:shadow-[0_13px_28px_rgba(46,93,230,0.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2E5DE6]">
+                <Link href="/contact" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-button bg-ignisis-blue px-7 text-sm font-medium text-white shadow-[0_9px_22px_rgba(46,93,230,0.24)] transition hover:-translate-y-0.5 hover:bg-ignisis-royal hover:shadow-[0_13px_28px_rgba(46,93,230,0.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ignisis-blue">
                   {copy.cta} <ArrowRight size={17} />
                 </Link>
-                <Link href="/portfolio" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-[#d5dbea] bg-white px-7 text-sm font-bold text-[#071039] transition hover:border-[#afc5f8] hover:bg-[#f7f9ff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2E5DE6]">
+                <Link href="/portfolio" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-button border border-[#d5dbea] bg-white px-7 text-sm font-medium text-[#071039] transition hover:border-[#afc5f8] hover:bg-[#f7f9ff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2E5DE6]">
                   View Our Work <ArrowUpRight size={16} />
                 </Link>
               </div>
@@ -204,13 +172,15 @@ export default function ServicePage({ service, features }: { service: keyof type
 
         <section className="service-final-cta bg-[#f7f9ff] px-6 pb-16 pt-2 sm:pb-20">
           <ServiceReveal>
-            <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[28px] bg-[#1A3BB0] px-6 py-12 text-center shadow-[0_24px_60px_rgba(26,59,176,0.18)] sm:px-12 sm:py-16">
+            <div className="service-final-cta-panel relative mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 overflow-hidden rounded-[24px] bg-[#1A3BB0] px-6 py-10 text-left shadow-[0_24px_60px_rgba(26,59,176,0.18)] sm:px-9 sm:py-12 lg:flex-row lg:items-center lg:gap-12 lg:px-10">
               <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-48 h-[410px] w-[410px] rounded-full border border-white/15 shadow-[0_0_0_42px_rgba(255,255,255,0.035),0_0_0_88px_rgba(255,255,255,0.025)]" />
-              <div className="relative mx-auto max-w-3xl">
+              <div className="service-final-cta-copy relative max-w-3xl">
                 <p className="service-eyebrow text-xs font-extrabold uppercase tracking-[0.16em] text-[#dbe6ff]">Ready to take the next step?</p>
-                <h2 className="mt-4 text-3xl font-bold leading-tight tracking-[-0.04em] text-white sm:text-5xl">Let&apos;s make this service work for your business.</h2>
-                <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-[#e6edfd]">Tell us what you are working towards. We&apos;ll help you find a practical starting point for {String(service).replace(/-/g, ' ')}.</p>
-                <Link href="/contact" className="mt-8 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#2E5DE6] px-7 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#123cbb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Discuss Your Project <ArrowRight size={17} /></Link>
+                <h2 className="mt-4 text-3xl font-bold leading-tight tracking-[-0.04em] text-white sm:text-4xl lg:text-[2.8rem]">Let&apos;s make this service work for your business.</h2>
+                <p className="service-final-cta-description">Share where you want your business to go. We&apos;ll help shape a clear digital plan to get you there.</p>
+              </div>
+              <div className="service-final-cta-actions relative grid w-full shrink-0 gap-3 sm:flex sm:flex-wrap lg:w-auto lg:min-w-[235px] lg:flex-col">
+                <Link href="/contact" className="service-final-primary inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-white bg-white px-6 text-sm text-[#0F2270] shadow-[0_8px_22px_rgba(7,16,57,0.16)] transition hover:-translate-y-0.5 hover:bg-[#eef3ff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Discuss Your Project <ArrowRight size={17} /></Link>
               </div>
             </div>
           </ServiceReveal>

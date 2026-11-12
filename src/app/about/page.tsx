@@ -2,6 +2,7 @@
 
 import type { Metadata } from 'next'
 import About from '@/components/about/About'
+import { socialPreviewImage } from '@/data/socialMetadata'
 
 export const metadata: Metadata = {
   title: 'About Us | Digital Agency in Lahore | Ignisis Solutions',
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
     url: 'https://ignisissolutions.com/about',
     siteName: 'Ignisis Solutions',
     type: 'website',
+    images: [socialPreviewImage],
   },
 }
 

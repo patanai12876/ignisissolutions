@@ -13,6 +13,7 @@ import {
   Megaphone,
   RefreshCw,
 } from 'lucide-react'
+import { socialPreviewImage } from '@/data/socialMetadata'
 
 export const metadata = {
   title: 'Branding Agency in Lahore | Brand Identity Design – Ignisis Solutions',
@@ -43,12 +44,14 @@ export const metadata = {
     siteName: 'Ignisis Solutions',
     type: 'website',
     locale: 'en_PK',
+    images: [socialPreviewImage],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Branding Agency in Lahore | Ignisis Solutions',
     description:
       'Professional branding and visual identity services designed to help businesses build recognition, trust and consistency.',
+    images: ['/og-image.png'],
   },
 }
 
